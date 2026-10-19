@@ -37,6 +37,7 @@ export interface WooProduct {
   description?: string; // HTML: ingredients / how to use / safety
   slug?: string;
   sku?: string;
+  wooId?: number; // WooCommerce post id; with sku, forms the Meta catalogue content id
   inStock?: boolean;
   descriptor?: string;
 }

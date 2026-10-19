@@ -1,7 +1,11 @@
 'use client';
 import React from 'react';
+import { usePathname } from 'next/navigation';
+import { isAdLandingPath } from '@/lib/markets';
 
 export default function WhatsAppNudge() {
+  // Ad landing pages keep one action, and the US has no WhatsApp line.
+  if (isAdLandingPath(usePathname())) return null;
   return (
     <a
       href="https://wa.me/918796786531"

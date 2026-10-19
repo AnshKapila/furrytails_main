@@ -2,7 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useCart, buildCheckoutUrl } from '@/lib/cart';
+import { useCart, buildCheckoutUrl, parsePrice } from '@/lib/cart';
+import { useProducts } from '@/hooks/useProducts';
+import { BUNDLE_CONTENTS, PAIRS_WITH } from '@/data/merchandising';
+import { track } from '@/lib/analytics';
+import { metaContentId } from '@/lib/meta-pixel';
+import Price from '@/components/Price';
 
 // ─── Thin-stroke icons consistent with the nav icon set ───────────────────────
 
@@ -43,8 +48,69 @@ function RemoveIcon() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 
+// "Pairs well with": one complementary product not already in the bag.
+// Rendered only while the drawer is open with items, so the catalogue is
+// fetched on demand rather than on every page.
+function PairsWellWith() {
+  const { items, addItem } = useCart();
+  const { products } = useProducts();
+
+  // Everything already in the bag, counting the contents of any bundle.
+  const owned = new Set(items.flatMap((i) => [i.id, ...(BUNDLE_CONTENTS[i.id] ?? [])]));
+  const candidates = items.flatMap((i) => [
+    ...(PAIRS_WITH[i.id] ?? []),
+    ...(BUNDLE_CONTENTS[i.id] ?? []).flatMap((c) => PAIRS_WITH[c] ?? []),
+  ]);
+  const pick = candidates
+    .filter((id) => !owned.has(id))
+    .map((id) => products.find((p) => p.id === id))
+    .find((p) => p && p.inStock !== false);
+  if (!pick) return null;
+
+  function add() {
+    if (!pick) return;
+    addItem({
+      id: pick.id,
+      name: pick.name,
+      price: pick.price,
+      priceNum: parsePrice(pick.price),
+      image: pick.image?.src ?? '',
+      imageAlt: pick.image?.alt ?? pick.name,
+      variantId: undefined,
+      variantLabel: pick.variantLabel,
+    });
+  }
+
+  return (
+    <div className="px-6 py-5 border-t border-[#E9E2D7]" style={{ fontFamily: 'var(--font-inter)' }}>
+      <p className="text-[0.625rem] tracking-[0.18em] uppercase text-[#8D9A83] mb-3">Pairs well with</p>
+      <div className="flex items-center gap-4">
+        <div className="relative w-14 h-14 flex-shrink-0 bg-[#F0EBE4]">
+          {pick.image?.src && <Image src={pick.image.src} alt={pick.name} fill sizes="56px" className="object-cover" />}
+        </div>
+        <div className="flex-1 min-w-0">
+          <p className="text-[0.8125rem] text-[#3B3A38] truncate">{pick.name}</p>
+          <p className="text-[0.75rem] text-[#68735F]">
+            <Price price={pick.price} standardPrice={pick.standardPrice} />
+            {pick.volume ? ` · ${pick.volume}` : ''}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={add}
+          className="flex-shrink-0 h-9 px-4 border border-[#3B3A38] text-[#3B3A38] text-[0.6875rem] tracking-[0.06em] uppercase hover:bg-[#3B3A38] hover:text-[#F8F5F1] transition-colors"
+          aria-label={`Add ${pick.name} to bag`}
+        >
+          + Add
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function CartDrawer() {
   const { items, drawerOpen, subtotal, closeDrawer, removeItem, updateQty } = useCart();
+  const { products } = useProducts();
   const checkoutUrl = buildCheckoutUrl(items);
 
   return (
@@ -193,7 +259,7 @@ export default function CartDrawer() {
                           className="text-[0.875rem] font-medium text-[#3B3A38]"
                           style={{ fontFamily: 'var(--font-inter)' }}
                         >
-                          {item.price}
+                          <Price price={item.price} standardPrice={item.standardPrice} />
                         </span>
                         {/* Quantity selector */}
                         <div className="flex items-center gap-0 border border-[#D8CFC4]">
@@ -228,6 +294,7 @@ export default function CartDrawer() {
               })}
             </ul>
           )}
+          {drawerOpen && items.length > 0 && <PairsWellWith />}
         </div>
 
         {/* Footer — subtotal + checkout */}
@@ -253,7 +320,7 @@ export default function CartDrawer() {
               className="text-[0.6875rem] font-light text-[#8D9A83] leading-[1.5]"
               style={{ fontFamily: 'var(--font-inter)' }}
             >
-              Shipping and taxes are calculated at checkout.
+              Free delivery on every order. Taxes, if any, are shown at checkout.
             </p>
             {/* Checkout CTA — top-level navigation to the WooCommerce checkout.
                 When the handoff URL can't be built we disable the button with an
@@ -266,6 +333,17 @@ export default function CartDrawer() {
                 data-kite-cta-id="cart-checkout"
                 data-kite-role="primary"
                 data-kite-event="checkout_started"
+                onClick={() => track('begin_checkout', {
+                  currency: 'INR',
+                  value: isFinite(subtotal) ? subtotal : 0,
+                  items: items.map((i) => ({
+                    item_id: i.id,
+                    item_name: i.name,
+                    price: i.priceNum,
+                    quantity: i.qty,
+                    content_id: metaContentId(products.find((p) => p.id === i.id)),
+                  })),
+                })}
               >
                 Proceed to checkout
               </a>

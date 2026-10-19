@@ -172,17 +172,39 @@ function allTerms(p: StoreApiProduct, taxonomy: string): StoreApiTerm[] {
   return p.attributes?.find((a) => a.taxonomy === taxonomy)?.terms ?? [];
 }
 
-function firstImage(p: StoreApiProduct): WooImage | null {
-  const img = p.images?.[0];
-  if (!img?.src) return null;
-  return { src: img.src, alt: decodeEntities(img.alt || p.name) };
+// The brand is one word. Older WooCommerce copy says "Furry Tail"; search
+// engines read the two spellings as different entities, so text from the store
+// is normalised here. "Furry Tails" (the pets) is left alone.
+function brandName(text: string): string {
+  return text.replace(/\bFurry Tail\b(?!s)/g, 'Furrytail');
 }
 
-/** Every gallery image, featured first. Entries without a src are dropped. */
+/**
+ * Alt text for a product photo. Most wp-admin alts are empty or a bare
+ * category ("Dog Shampoo"), which tells neither a screen reader nor Google
+ * Images which product it is. An alt of four words or more is treated as
+ * written for that image and kept; anything shorter is replaced.
+ */
+function imageAlt(p: StoreApiProduct, alt: string, index: number, count: number): string {
+  const written = brandName(decodeEntities(alt ?? ''));
+  if (written.split(/\s+/).length >= 4) return written;
+  const name = brandName(decodeEntities(p.name)).replace(/^(.* \S+)-(\S.*)$/, '$1 – $2');
+  return index === 0 ? `${name} by Furrytail` : `${name} by Furrytail – photo ${index + 1} of ${count}`;
+}
+
+function firstImage(p: StoreApiProduct): WooImage | null {
+  return allImages(p)[0] ?? null;
+}
+
+/** Every gallery image, featured first. Entries without a src, and repeats, are dropped. */
 function allImages(p: StoreApiProduct): WooImage[] {
-  return (p.images ?? [])
-    .filter((i) => Boolean(i?.src))
-    .map((i) => ({ src: i.src, alt: decodeEntities(i.alt || p.name) }));
+  const seen = new Set<string>();
+  const images = (p.images ?? []).filter((i) => {
+    if (!i?.src || seen.has(i.src)) return false;
+    seen.add(i.src);
+    return true;
+  });
+  return images.map((i, n) => ({ src: i.src, alt: imageAlt(p, i.alt, n, images.length) }));
 }
 
 // ─── Fetch ────────────────────────────────────────────────────────────────────
@@ -250,7 +272,7 @@ function toWooProduct(
 
   return {
     id: p.slug, // slug is the public identifier: /products/<slug>
-    name: decodeEntities(p.name),
+    name: brandName(decodeEntities(p.name)),
     price,
     standardPrice: p.on_sale ? formatFrom(p.prices, p.prices.regular_price) : null,
     badge: null,
@@ -269,10 +291,11 @@ function toWooProduct(
       ? undefined
       : decodeEntities(term(p, 'pa_fragrance')?.name ?? '') || undefined,
     variants: variants?.length ? variants : undefined,
-    shortDesc: stripHtml(p.short_description),
-    description: p.description ?? '',
+    shortDesc: brandName(stripHtml(p.short_description)),
+    description: brandName(p.description ?? ''),
     slug: p.slug,
     sku: p.sku || undefined,
+    wooId: p.id,
     inStock: p.is_in_stock !== false,
   };
 }

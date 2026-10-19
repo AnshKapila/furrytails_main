@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -100,6 +101,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -247,7 +251,7 @@ export default function ArticlePage() {
               &ldquo;What is this particular formulation actually designed to do?&rdquo;
             </p>
             <p>
-              That distinction prevents a grooming product from being mistaken for a complete veterinary parasite-control programme.
+              That distinction prevents a grooming product from being mistaken for a complete veterinary parasite-control programme. We compared ten sprays sold in India, medicated and natural, in <Link href="/journal/best-anti-tick-spray-for-dogs-in-india" className="underline decoration-[#8D9A83] underline-offset-4">the best anti-tick spray for dogs in India</Link>.
             </p>
 
             <h2 id="what-to-do-when-you-find-a-tick" className="text-3xl font-display mt-16 mb-6 scroll-mt-28">What to do when you find a tick</h2>
@@ -261,7 +265,7 @@ export default function ArticlePage() {
               Avoid household &ldquo;hacks&rdquo; involving petroleum jelly, nail polish, chemicals or hot matches. These are not reliable removal methods and can create additional risks.
             </p>
             <p>
-              After removal, clean the area and your hands.
+              After removal, clean the area and your hands. Our step-by-step guide to <Link href="/journal/how-to-remove-ticks-from-a-dog" className="underline decoration-[#8D9A83] underline-offset-4">how to remove ticks from a dog</Link> covers ears, paws and ticks in the house.
             </p>
             <p>
               Then ask the more important question:
@@ -333,7 +337,7 @@ export default function ArticlePage() {
 
             <h2 className="text-3xl font-display mt-16 mb-6">Where Defense fits</h2>
             <p className="font-medium">
-              Furry Tail <Link href="/products/anti-tick-flea-spray" className="underline decoration-[#8D9A83] underline-offset-4">Defense &ndash; Anti-Tick &amp; Flea Spray</Link> belongs within this broader approach.
+              Furrytail <Link href="/products/anti-tick-flea-spray" className="underline decoration-[#8D9A83] underline-offset-4">Defense &ndash; Anti-Tick &amp; Flea Spray</Link> belongs within this broader approach.
             </p>
             <p className="font-medium">
               Its approved positioning is deliberately specific: Defense helps deter ticks and fleas.

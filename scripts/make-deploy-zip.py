@@ -56,6 +56,7 @@ EXCLUDED = {
     ".git": "version control",
     "deploy": "output folder - would nest the zip inside itself",
     ".env.local": "local config; set env vars in hPanel instead",
+    ".cache": "runtime cache (refreshed Instagram token) - a secret",
     "tsconfig.tsbuildinfo": "stale local TS build cache",
     "docs": "documentation, not a build input",
     "wordpress": "ft-checkout.php belongs on WordPress, not in this app",

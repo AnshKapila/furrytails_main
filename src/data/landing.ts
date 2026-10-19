@@ -90,6 +90,12 @@ export const DOG_LANDING: LandingContent = {
       links: [{ label: 'How to choose a dog shampoo', href: '/journal/how-to-choose-a-dog-shampoo' }],
     },
     {
+      question: 'What dog grooming essentials do I need at home?',
+      answer:
+        'Five dog grooming products cover the week: a gentle dog shampoo for bath day, a waterless dry shampoo for between baths, a paw cleaner for after walks, an anti tick spray for before them and a light dog perfume spray to finish. Add a brush that suits the coat, an absorbent towel and nail clippers, and you have a complete dog coat care and hygiene kit. The Complete Ritual puts four of them in one set.',
+      links: [{ label: 'The Complete Ritual', href: '/products/the-complete-ritual-santal-white-tea' }],
+    },
+    {
       question: 'How often should I bathe my dog?',
       answer:
         'There is no universal schedule - it depends on coat type, lifestyle, outdoor exposure and skin health. A gentle, sulphate-free shampoo can be used as often as the coat genuinely needs; your vet can advise if your dog has a skin condition.',
@@ -114,12 +120,19 @@ export const DOG_LANDING: LandingContent = {
       links: [{ label: 'Dry Foam Shampoo', href: '/products/dry-foam-shampoo' }],
     },
     {
+      question: 'Are there calming grooming products for dogs?',
+      answer:
+        'No grooming product treats anxiety, but a gentler routine helps: a mildly scented shampoo that won’t overwhelm a dog’s nose, a non-slip mat, lukewarm water from a jug and plenty of treats. Furrytail’s shampoos use no synthetic fragrance, and for dogs who can’t face a bath the waterless Dry Foam Shampoo avoids the tub altogether. For ongoing anxiety, talk to your vet.',
+      links: [{ label: 'Calm grooming for anxious pets', href: '/journal/calm-grooming-for-anxious-pets' }],
+    },
+    {
       question: 'Can I use these products on puppies?',
       answer:
-        'Consult your vet for puppies under 12 weeks. For puppies over 12 weeks the gentle shampoos are suitable for regular use; check with your vet before using the Anti-Tick & Flea Spray on a puppy.',
+        'Consult your vet for puppies under 12 weeks. For puppies over 12 weeks the Gentle Daily Shampoo works as a mild puppy shampoo for regular use; check with your vet before using the Anti-Tick & Flea Spray on a puppy.',
+      links: [{ label: 'Your puppy’s first bath', href: '/journal/puppy-first-bath-and-grooming-basics' }],
     },
   ],
-  journalSlugs: ['how-to-bathe-a-dog-at-home', 'how-often-should-you-bathe-your-dog', 'ticks-fleas-and-the-indian-dog'],
+  journalSlugs: ['how-to-bathe-a-dog-at-home', 'labrador-grooming-at-home', 'natural-tick-repellents-for-dogs'],
   crossLink: { label: 'Grooming a cat? See the products made for cats', href: '/cat-grooming' },
 };
 
@@ -172,8 +185,11 @@ export const CAT_LANDING: LandingContent = {
     {
       question: 'Which cat shampoo is suitable for a Persian or long-haired cat?',
       answer:
-        'Any cat shampoo you use should be formulated for cats. For long, dense coats like a Persian’s, lather lightly, rinse very thoroughly so nothing is left to be licked off, and dry the coat right down to the skin. Between baths, the waterless Dry Foam Shampoo avoids a full wash.',
-      links: [{ label: 'Dry Foam Shampoo', href: '/products/dry-foam-shampoo' }],
+        'Any cat shampoo you use should be formulated for cats. For long, dense coats like a Persian’s, lather lightly, rinse very thoroughly so nothing is left to be licked off, and dry the coat right down to the skin. Furrytail’s Gentle Daily Shampoo is a gentle conditioning cat shampoo made for dogs and cats; between baths, the waterless Dry Foam Shampoo avoids a full wash.',
+      links: [
+        { label: 'Persian cat grooming at home', href: '/journal/persian-cat-grooming-at-home' },
+        { label: 'Dry Foam Shampoo', href: '/products/dry-foam-shampoo' },
+      ],
     },
     {
       question: 'Can you bathe a cat with dog shampoo?',
@@ -181,7 +197,7 @@ export const CAT_LANDING: LandingContent = {
         'Only if the shampoo is made for cats too - many dog products contain ingredients cats should not ingest when they groom. Furrytail’s Gentle Daily Shampoo and Dry Foam Shampoo are formulated for both.',
     },
   ],
-  journalSlugs: ['can-you-bathe-a-cat', 'what-we-found-in-most-pet-shampoos', 'reading-the-inci-list'],
+  journalSlugs: ['can-you-bathe-a-cat', 'persian-cat-grooming-at-home', 'what-we-found-in-most-pet-shampoos'],
   crossLink: { label: 'Grooming a dog? See the full dog range', href: '/dog-grooming' },
 };
 

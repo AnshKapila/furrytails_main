@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -88,6 +89,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">

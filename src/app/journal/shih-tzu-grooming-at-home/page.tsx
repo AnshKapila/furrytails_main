@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -90,6 +91,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -254,7 +258,7 @@ export default function ArticlePage() {
             </ul>
 
             <p>
-              Furrytail&rsquo;s <Link href="/products/gentle-daily-shampoo-violet-leaf-muslin" className={LINK}>Gentle Daily Shampoo</Link> is a sensitive-skin, pH-balanced formulation cleansed with amino acid-derived surfactants, with a guar conditioner, camellia oil and vitamin E for a softer coat. It&rsquo;s gentle enough for Shih Tzu puppies too &ndash; check with your vet before bathing a puppy under 12 weeks.
+              Furrytail&rsquo;s <Link href="/products/gentle-daily-shampoo-violet-leaf-muslin" className={LINK}>Gentle Daily Shampoo</Link> is a sensitive-skin, pH-balanced formulation cleansed with amino acid-derived surfactants, with a guar conditioner, camellia oil and vitamin E for a softer coat. It&rsquo;s gentle enough for Shih Tzu puppies too &ndash; check with your vet before bathing a puppy under 12 weeks. We compared ten options in <Link href="/journal/best-shampoo-for-shih-tzu-in-india" className={LINK}>the best shampoo for Shih Tzu in India</Link>.
             </p>
 
             <h2 className="text-3xl font-display mt-16 mb-6">Keeping a Shih Tzu smelling fresh</h2>

@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -111,6 +112,9 @@ export default function ArticlePage() {
             </div>
           </div>
 
+          <KeyTakeaways slug={SLUG} />
+
+
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
             <p className="text-[1.25rem] leading-[1.6]">
@@ -173,7 +177,7 @@ export default function ArticlePage() {
             </p>
             <Source publisher="VCA Animal Hospitals" title="Grooming and Coat Care for Your Dog" href="https://vcahospitals.com/know-your-pet/grooming-and-coat-care-for-your-dog" />
             <p>
-              Furry Tail&rsquo;s <Link href="/products/gentle-daily-shampoo-santal-white-tea" className={LINK}>Gentle Daily Shampoo</Link> can be considered within an appropriate cleansing routine, provided its directions suit your dog. Its name should not be read as an instruction to bathe every day, and no shampoo should be expected to resolve every source of persistent odour.
+              Furrytail&rsquo;s <Link href="/products/gentle-daily-shampoo-santal-white-tea" className={LINK}>Gentle Daily Shampoo</Link> can be considered within an appropriate cleansing routine, provided its directions suit your dog. Its name should not be read as an instruction to bathe every day, and no shampoo should be expected to resolve every source of persistent odour.
             </p>
 
             <h2 className="text-3xl font-display mt-16 mb-6">Sometimes the smell isn&rsquo;t coming from the coat</h2>
@@ -278,7 +282,7 @@ export default function ArticlePage() {
               A healthy dog does not need to smell like a fragrance counter. The aim is a comfortable dog and a sensible routine: appropriate cleansing, thorough rinsing, careful drying and attention to changes that do not belong in an ordinary grooming routine.
             </p>
             <p>
-              Furry Tail&rsquo;s <Link href="/products/refreshing-mist" className={LINK}>Refresh</Link> may have a place in an everyday between-bath freshness routine if its directions are suitable for your dog. It is not a treatment for persistent skin or ear odour, and it should never delay veterinary assessment.
+              Furrytail&rsquo;s <Link href="/products/refreshing-mist" className={LINK}>Refresh</Link> may have a place in an everyday between-bath freshness routine if its directions are suitable for your dog. It is not a treatment for persistent skin or ear odour, and it should never delay veterinary assessment.
             </p>
             <p className="font-medium text-xl italic mt-8 text-center">
               When the source is medical, the useful next step is not a stronger scent. It is understanding what needs attention.

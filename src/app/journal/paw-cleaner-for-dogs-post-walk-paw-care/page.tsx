@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -105,6 +106,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -318,7 +322,7 @@ export default function ArticlePage() {
               This is where a targeted product has a useful role.
             </p>
             <p>
-              <Link href="/products/paw-cleaner" className={LINK}>Remedy &ndash; Paw Foam Cleaner</Link> sits within Furry Tail&rsquo;s <strong>Remedy</strong> care family: the part of the routine concerned with targeted, everyday care.
+              <Link href="/products/paw-cleaner" className={LINK}>Remedy &ndash; Paw Foam Cleaner</Link> sits within Furrytail&rsquo;s <strong>Remedy</strong> care family: the part of the routine concerned with targeted, everyday care.
             </p>
             <p>
               Its relevance is simple.
@@ -330,10 +334,10 @@ export default function ArticlePage() {
               Sometimes the question is simply: <em>What do I do with these paws before we continue into the house?</em>
             </p>
             <p>
-              A dedicated paw-cleaning format can make that transition easier to incorporate into an everyday grooming routine.
+              A dedicated paw-cleaning format can make that transition easier to incorporate into an everyday grooming routine. If you are weighing foams against washer cups, wipes and balms, we compared ten options in <Link href="/journal/best-dog-paw-cleaner-in-india" className={LINK}>the best dog paw cleaner in India</Link>.
             </p>
             <p>
-              But the principle comes first: use cleaning where cleaning is warranted, follow the product&rsquo;s directions, and don&rsquo;t confuse routine grooming with veterinary treatment. That restraint is part of <Link href="/ingredients" className={LINK}>the Furry Tail approach to formulation</Link>.
+              But the principle comes first: use cleaning where cleaning is warranted, follow the product&rsquo;s directions, and don&rsquo;t confuse routine grooming with veterinary treatment. That restraint is part of <Link href="/ingredients" className={LINK}>the Furrytail approach to formulation</Link>.
             </p>
             <p className="font-medium">
               A paw cleaner does not diagnose paw disease, treat an infection or replace veterinary care.

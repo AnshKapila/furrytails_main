@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, FormEvent } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore, FormEvent } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
@@ -11,6 +11,7 @@ import SecondaryOutlineBtn from '@/components/SecondaryOutlineBtn';
 import { TrustMarkerItem } from '@/components/TrustMarkers';
 import { TRUST_MARKERS } from '@/components/TrustMarkersData';
 import { useCart, parsePrice } from '@/lib/cart';
+import { track } from '@/lib/analytics';
 import { useWishlist } from '@/lib/wishlist';
 import {
   getHomeContent,
@@ -21,7 +22,7 @@ import type { WooProduct } from '@/services/types';
 // Homepage product rails read the catalogue client-side via /api/products.
 // Product SEO lives on /products/<slug>, which is server-rendered, so fetching
 // these below-the-fold rails on the client costs nothing and keeps this page
-// static â€” which matters on a 2-core shared host.
+// static — which matters on a 2-core shared host.
 import { useProducts } from '@/hooks/useProducts';
 
 const {
@@ -40,12 +41,13 @@ import { PawPrint } from 'lucide-react';
 import TrustTicker from '@/components/TrustTicker';
 import ExpertVoices from '@/components/ExpertVoices';
 import CommunityReels from '@/components/CommunityReels';
+import InstagramPhoneFeed from '@/components/InstagramPhoneFeed';
 import Certifications from '@/components/Certifications';
 import Price from '@/components/Price';
 import { singleProducts } from '@/lib/catalogue';
 import { AMAZON_STORE_URL, FLIPKART_STORE_URL } from '@/lib/brand';
 
-// â”€â”€â”€ Scroll-reveal hook â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Scroll-reveal hook ───────────────────────────────────────────────────────
 function useReveal(threshold = 0.3) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
@@ -62,7 +64,7 @@ function useReveal(threshold = 0.3) {
   return { ref, visible };
 }
 
-// â”€â”€â”€ Inline SVG icons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Inline SVG icons ─────────────────────────────────────────────────────────
 
 function BtnArrow({ className = '' }: { className?: string }) {
   return (
@@ -73,7 +75,7 @@ function BtnArrow({ className = '' }: { className?: string }) {
   );
 }
 
-// Dog outline â€” for species badge
+// Dog outline — for species badge
 function DogIcon() {
   return (
     <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'inline', verticalAlign: 'middle', flexShrink: 0 }}>
@@ -84,7 +86,7 @@ function DogIcon() {
   );
 }
 
-// Cat outline â€” for species badge
+// Cat outline — for species badge
 function CatIcon() {
   return (
     <svg width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: 'inline', verticalAlign: 'middle', flexShrink: 0 }}>
@@ -106,7 +108,7 @@ function BagIconOutline() {
   );
 }
 
-// â”€â”€â”€ Species badge â€” matches Best Seller pill style (ivory bg, charcoal text) â”€â”€
+// ─── Species badge — matches Best Seller pill style (ivory bg, charcoal text) ──
 function SpeciesBadge({ species, className = '' }: { species?: 'dog' | 'cat' | 'both'; className?: string }) {
   if (!species) return null;
   return (
@@ -125,9 +127,9 @@ function SpeciesBadge({ species, className = '' }: { species?: 'dog' | 'cat' | '
   );
 }
 
-// â”€â”€â”€ Product card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-// Hierarchy: image â†’ name â†’ variant/volume â†’ price â†’ add to cart
-// Hover: card scale+tilt, image zoom 3-4%, border â†’ sage
+// ─── Product card ─────────────────────────────────────────────────────────────
+// Hierarchy: image → name → variant/volume → price → add to cart
+// Hover: card scale+tilt, image zoom 3-4%, border → sage
 type ProductItem = WooProduct;
 
 
@@ -180,7 +182,7 @@ function ProductCard({ product }: { product: ProductItem }) {
       data-kite-event="product_viewed"
       data-kite-item={product.id}
     >
-      {/* Image â€” fixed 3:4 proportion, identical across all cards */}
+      {/* Image — fixed 3:4 proportion, identical across all cards */}
       <div className="relative overflow-hidden aspect-[3/4] bg-[#F0EBE4] flex-shrink-0">
         <Image
           src={displayImage?.src ?? ''}
@@ -218,11 +220,11 @@ function ProductCard({ product }: { product: ProductItem }) {
         </button>
       </div>
 
-      {/* Card body â€” grows to fill remaining height, price row pinned to bottom */}
+      {/* Card body — grows to fill remaining height, price row pinned to bottom */}
       <div className="px-4 pt-4 pb-5 flex flex-col flex-1 gap-1.5">
-        {/* Meta block â€” name + optional variant label + volume â€” occupies top of body */}
+        {/* Meta block — name + optional variant label + volume — occupies top of body */}
         <div className="flex flex-col gap-1.5 flex-1">
-          {/* Name â€” Cormorant Garamond per approved typography rules */}
+          {/* Name — Cormorant Garamond per approved typography rules */}
           <h3
             className="text-[1.125rem] text-[#3B3A38] leading-snug line-clamp-2"
             style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontWeight: 400 }}
@@ -237,7 +239,7 @@ function ProductCard({ product }: { product: ProductItem }) {
             </p>
           )}
 
-          {/* Volume â€” Desktop */}
+          {/* Volume — Desktop */}
           {volume && (
             <p className="hidden md:block text-[0.6875rem] font-light text-[#BEB8AF] tracking-[0.04em]" style={{ fontFamily: 'var(--font-inter)' }}>
               {volume}
@@ -245,7 +247,7 @@ function ProductCard({ product }: { product: ProductItem }) {
           )}
         </div>
 
-        {/* â”€â”€ DESKTOP LAYOUT (md:flex) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── DESKTOP LAYOUT (md:flex) ──────────────────────────────────────── */}
         <div className="hidden md:flex items-center justify-between gap-2 pt-3">
           <div className="flex items-baseline gap-2">
             <Price
@@ -279,7 +281,7 @@ function ProductCard({ product }: { product: ProductItem }) {
           </button>
         </div>
 
-        {/* â”€â”€ MOBILE LAYOUT (md:hidden) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── MOBILE LAYOUT (md:hidden) ─────────────────────────────────────── */}
         <div className="flex flex-col gap-2.5 pt-2 md:hidden">
           {/* Row 1: Volume on left, Price on right */}
           <div className="flex items-baseline justify-between w-full">
@@ -324,7 +326,7 @@ function ProductCard({ product }: { product: ProductItem }) {
   );
 }
 
-// â”€â”€â”€ Trust Markers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Trust Markers ────────────────────────────────────────────────────────────
 
 
 const CORE_COMMITMENTS = [
@@ -342,7 +344,7 @@ const CORE_COMMITMENTS = [
     numberTag: '02 · Safety',
     title: 'We replaced the preservatives. All of them.',
     description:
-      'Standard pet care uses MIT, MCIT, parabens, or phenoxyethanol. We use a probiotic system â€” Leuconostoc/Radish Root Ferment â€” that does the same job without any of those.',
+      'Standard pet care uses MIT, MCIT, parabens, or phenoxyethanol. We use a probiotic system — Leuconostoc/Radish Root Ferment — that does the same job without any of those.',
     imageSrc: '/commitment_probiotic_preservation.webp',
     imageAlt: 'Caring human hands gently stroking a fluffy cat resting on clean linen',
   },
@@ -463,7 +465,7 @@ function TrustMarkersSection() {
           </p>
         </div>
 
-        {/* Markers â€” 2x2 grid on mobile, 4-column equidistant full-width on desktop */}
+        {/* Markers — 2x2 grid on mobile, 4-column equidistant full-width on desktop */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 w-full justify-between items-start">
           {TRUST_MARKERS.map((marker) => (
             <TrustMarkerItem key={marker.id} marker={marker} />
@@ -481,7 +483,7 @@ function TrustMarkersSection() {
   );
 }
 
-// â”€â”€â”€ Video placeholder â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Video placeholder ────────────────────────────────────────────────────────
 function VideoPlaceholder({ src, alt, className = '' }: { src: string; alt: string; className?: string }) {
   return (
     <div className={`relative overflow-hidden group ${className}`}>
@@ -560,7 +562,7 @@ function InstagramSection() {
           <div className="flex justify-center md:justify-end">
             <div className="relative w-[260px] h-[540px] rounded-[38px] border-[10px] border-[#3B3A38] shadow-2xl overflow-hidden bg-white transform rotate-0 transition-transform duration-700 ease-out">
               <div className="absolute top-0 inset-x-0 h-5 bg-[#3B3A38] rounded-b-[16px] mx-16 z-10" />
-              <img src="/instagram_screenshot.webp" alt="Furrytail Instagram Community" className="w-full h-full object-cover object-top" />
+              <InstagramPhoneFeed />
             </div>
           </div>
         </div>
@@ -569,7 +571,7 @@ function InstagramSection() {
   );
 }
 
-// â”€â”€â”€ Contact form â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Contact form ─────────────────────────────────────────────────────────────
 function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [form, setForm] = useState({ name: '', email: '', message: '', company: '' });
@@ -601,6 +603,7 @@ function ContactForm() {
       if (!res.ok) throw new Error('Request failed');
       setStatus('success');
       window.__kite && window.__kite.conversion('contact');
+      track('contact', { method: 'form' });
     } catch { setStatus('error'); }
   }
 
@@ -666,145 +669,124 @@ const PILLAR_CATEGORY: Record<string, string> = {
   refresh: 'Refresh',
 };
 
-function MobilePillarItem({ pillar, idx }: { pillar: typeof pillars[number]; idx: number }) {
-  const { products } = useProducts();
-  const [isOpen, setIsOpen] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-  const num = String(idx + 1).padStart(2, '0');
-  const handleToggle = () => setIsOpen(!isOpen);
-
-  return (
-    <article
-      ref={ref as React.RefObject<HTMLElement>}
-      key={pillar.id}
-      className="relative overflow-hidden cursor-pointer"
-      style={{ height: isOpen ? '576px' : '211px', transition: 'height 800ms cubic-bezier(0.4, 0, 0.2, 1)' }}
-      onClick={handleToggle}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleToggle(); }}
-      tabIndex={0}
-      role="button"
-      aria-label={`Learn about ${pillar.name}`}
-      aria-expanded={isOpen}
-    >
-      <div className="absolute inset-0 pointer-events-none">
-        <Image src={pillar.image?.src ?? ''} alt={pillar.image?.alt ?? pillar.name} fill className="object-cover transition-[filter] duration-[800ms] ease-out" style={{ objectPosition: pillar.id === 'defense' ? (isOpen ? 'center 75%' : 'center 30%') : 'center', filter: isOpen ? 'saturate(90%)' : 'saturate(30%)', transform: pillar.id === 'defense' ? 'scale(1.35)' : undefined }} sizes="100vw" />
-        <div className="absolute inset-0 transition-opacity duration-[800ms]" style={{ background: isOpen ? 'linear-gradient(to top, rgba(30,28,26,0.85) 0%, rgba(30,28,26,0.30) 55%, rgba(30,28,26,0.06) 100%)' : 'linear-gradient(to top, rgba(30,28,26,0.72) 0%, rgba(30,28,26,0.20) 60%, transparent 100%)' }} />
-      </div>
-      <div className="relative z-10 flex flex-col justify-end h-full px-5 py-5">
-        <div className="flex items-center justify-between gap-2 mb-1">
-          <p className="text-[0.625rem] font-normal tracking-[0.28em] uppercase text-[#D8CFC4]/50">{num}</p>
-          {pillar.badge && (
-            <span className="text-[0.5625rem] font-normal tracking-[0.1em] uppercase text-[#F8F5F1]/80 bg-[#3B3A38]/70 px-2 py-0.5 rounded-[2px]" style={{ opacity: isOpen ? 1 : 0, transition: 'opacity 800ms ease-out' }}>
-              {pillar.badge}
-            </span>
-          )}
-        </div>
-        <div className="flex items-center justify-between gap-4 w-full">
-            <h3 className="text-[#F8F5F1] flex items-baseline gap-2" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.5rem', fontWeight: 300, lineHeight: 1.2 }}><span>{pillar.name}</span>{/* @ts-ignore */}{pillar.subheading && <span className="text-[#D8CFC4] italic tracking-wide" style={{ fontSize: '1.125rem' }}>{pillar.subheading}</span>}</h3>
-            <div className="text-[#F8F5F1] transition-transform duration-500" style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </div>
-          </div>
-
-        <div className="overflow-hidden pr-6" style={{ maxHeight: isOpen ? '450px' : '0px', opacity: isOpen ? 1 : 0, marginTop: isOpen ? '12px' : '0px', transition: 'max-height 800ms cubic-bezier(0.4, 0, 0.2, 1), opacity 700ms ease-out, margin-top 800ms ease-out' }}>
-          <div className="w-6 h-px bg-[#F8F5F1]/25 mb-3" />
-          <p className="text-[#E8E0D6] mb-2" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.5rem', fontWeight: 300, lineHeight: 1.2 }}>{pillar.tagline}</p>
-          <p className="text-[0.875rem] font-light text-[#BEB8AF] leading-relaxed mb-4">{pillar.body}</p>
-
-          <div className="flex flex-col gap-2 mb-4">
-            {products.filter(p => p.category === PILLAR_CATEGORY[pillar.id]).map(p => (
-              <Link href={`/products/${p.id}`} key={p.id} className="group flex items-center gap-3 bg-[#F8F5F1]/5 hover:bg-[#F8F5F1]/10 p-2 rounded-sm border border-[#F8F5F1]/10 transition-colors" onClick={(e) => e.stopPropagation()}>
-                <div className="relative w-12 h-12 flex-shrink-0 bg-white/10 rounded-sm overflow-hidden">
-                  <Image src={p.image.src} alt={p.name} fill className="object-cover group-hover:scale-110 transition-transform duration-500" sizes="48px" />
-                </div>
-                <div className="text-left">
-                  <p className="text-[0.75rem] text-[#F8F5F1] font-medium leading-tight">{p.name}</p>
-                  <p className="text-[0.65rem] text-[#F8F5F1]/60 mt-0.5">{p.price}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-    </article>
+// Matches Tailwind's `md` breakpoint. Picks which expand state (hover-driven
+// desktop row or tap-to-open mobile stack) drives the shared markup. The server
+// snapshot is false, and nothing is expanded on first paint either way.
+function useIsDesktop() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const mq = window.matchMedia('(min-width: 768px)');
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    },
+    () => window.matchMedia('(min-width: 768px)').matches,
+    () => false,
   );
 }
 
-// â”€â”€â”€ Pillar accordion row â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Pillar accordion row ─────────────────────────────────────────────────────
+// One set of cards for every viewport: a vertical tap-to-open stack on mobile,
+// a hover-to-expand row on desktop. Rendering the pillars once (rather than a
+// hidden desktop copy plus a hidden mobile copy) keeps the copy in the HTML once.
 function PillarAccordionRow() {
   const { products } = useProducts();
+  const isDesktop = useIsDesktop();
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
-  const handleToggle = (idx: number) => { setActiveIdx((prev) => (prev === idx ? null : idx)); };
+  const [openIdxs, setOpenIdxs] = useState<Set<number>>(() => new Set());
+  const handleToggle = (idx: number) => {
+    if (isDesktop) {
+      setActiveIdx((prev) => (prev === idx ? null : idx));
+    } else {
+      setOpenIdxs((prev) => {
+        const next = new Set(prev);
+        if (next.has(idx)) next.delete(idx);
+        else next.add(idx);
+        return next;
+      });
+    }
+  };
   const effectiveIdx = hoveredIdx !== null ? hoveredIdx : activeIdx;
 
   return (
-    <>
-      {/* Desktop */}
-      <div className="hidden md:flex gap-[2px]" style={{ height: '480px' }} onMouseLeave={() => setHoveredIdx(null)}>
-        {pillars.map((pillar, idx) => {
-          const isActive = effectiveIdx === idx;
-          const hasActive = effectiveIdx !== null;
-          const num = String(idx + 1).padStart(2, '0');
-          return (
-            <article key={pillar.id} className="relative overflow-hidden cursor-pointer" style={{ flex: isActive ? '3.2' : hasActive ? '0.6' : '1', transition: 'flex 800ms cubic-bezier(0.4, 0, 0.2, 1)', minWidth: 0 }} onMouseEnter={() => setHoveredIdx(idx)} onClick={() => handleToggle(idx)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleToggle(idx); }} tabIndex={0} role="button" aria-label={`Learn about ${pillar.name}`} aria-expanded={activeIdx === idx}>
-              <div className="absolute inset-0 pointer-events-none">
-                <Image src={pillar.image?.src ?? ''} alt={pillar.image?.alt ?? pillar.name} fill className="object-cover transition-[transform,filter] duration-[800ms] ease-out" style={{ objectPosition: pillar.id === 'defense' ? (isActive ? 'center 75%' : 'center 30%') : 'center', filter: isActive ? 'saturate(90%)' : 'saturate(30%)', transform: pillar.id === 'defense' ? (isActive ? 'scale(1.404)' : 'scale(1.35)') : (isActive ? 'scale(1.04)' : 'scale(1)') }} sizes="(max-width: 768px) 100vw, 40vw" />
-                <div className="absolute inset-0 transition-opacity duration-[800ms]" style={{ background: isActive ? 'linear-gradient(to top, rgba(30,28,26,0.82) 0%, rgba(30,28,26,0.28) 55%, rgba(30,28,26,0.04) 100%)' : 'linear-gradient(to top, rgba(30,28,26,0.70) 0%, rgba(30,28,26,0.22) 50%, rgba(30,28,26,0.04) 100%)' }} />
+    <div className="flex flex-col gap-px md:flex-row md:gap-[2px] md:h-[480px]" onMouseLeave={() => setHoveredIdx(null)}>
+      {pillars.map((pillar, idx) => {
+        const isActive = isDesktop ? effectiveIdx === idx : openIdxs.has(idx);
+        const hasActive = isDesktop && effectiveIdx !== null;
+        const num = String(idx + 1).padStart(2, '0');
+        // Desktop: cards 0+1 expand rightward → content anchored left; cards 2+3 expand leftward → content anchored right
+        const right = idx >= 2;
+        const sizeVars = {
+          '--pillar-h': isActive ? '576px' : '211px',
+          '--pillar-flex': isActive ? '3.2' : hasActive ? '0.6' : '1',
+        } as React.CSSProperties;
+        return (
+          <article
+            key={pillar.id}
+            className="relative overflow-hidden cursor-pointer min-w-0 h-[var(--pillar-h)] md:h-auto md:[flex:var(--pillar-flex)] transition-[height,flex] duration-[800ms] ease-[cubic-bezier(0.4,0,0.2,1)]"
+            style={sizeVars}
+            onMouseEnter={() => { if (isDesktop) setHoveredIdx(idx); }}
+            onClick={() => handleToggle(idx)}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleToggle(idx); }}
+            tabIndex={0}
+            role="button"
+            aria-label={`Learn about ${pillar.name}`}
+            aria-expanded={isDesktop ? activeIdx === idx : isActive}
+          >
+            <div className="absolute inset-0 pointer-events-none">
+              <Image src={pillar.image?.src ?? ''} alt={pillar.image?.alt ?? pillar.name} fill className="object-cover transition-[transform,filter] duration-[800ms] ease-out" style={{ objectPosition: pillar.id === 'defense' ? (isActive ? 'center 75%' : 'center 30%') : 'center', filter: isActive ? 'saturate(90%)' : 'saturate(30%)', transform: pillar.id === 'defense' ? (isDesktop && isActive ? 'scale(1.404)' : 'scale(1.35)') : (isDesktop && isActive ? 'scale(1.04)' : 'scale(1)') }} sizes="(max-width: 767px) 100vw, 40vw" />
+              <div className="absolute inset-0 transition-opacity duration-[800ms]" style={{ background: isActive ? 'linear-gradient(to top, rgba(30,28,26,0.84) 0%, rgba(30,28,26,0.29) 55%, rgba(30,28,26,0.05) 100%)' : 'linear-gradient(to top, rgba(30,28,26,0.71) 0%, rgba(30,28,26,0.21) 55%, rgba(30,28,26,0.02) 100%)' }} />
+            </div>
+            <div className={`relative z-10 flex flex-col justify-end h-full px-5 py-5 md:py-6 lg:px-6 lg:py-7 text-left ${right ? 'md:items-end md:text-right' : 'md:items-start'}`}>
+              <div className={`flex items-center justify-between gap-2 mb-1 md:justify-start ${right ? 'md:flex-row-reverse' : ''}`}>
+                <p className="text-[0.625rem] font-normal tracking-[0.28em] uppercase transition-all duration-[800ms]" style={{ color: isDesktop && isActive ? 'rgba(248,245,241,0.6)' : 'rgba(216,207,196,0.5)' }}>{num}</p>
+                {pillar.badge && (
+                  <span className="text-[0.5625rem] font-normal tracking-[0.1em] uppercase text-[#F8F5F1]/80 bg-[#3B3A38]/70 px-2 py-0.5 rounded-[2px]" style={{ opacity: isActive ? 1 : 0, transition: 'opacity 800ms ease-out' }}>
+                    {pillar.badge}
+                  </span>
+                )}
               </div>
-              {/* Cards 0+1 expand rightward â†’ content anchored left; cards 2+3 expand leftward â†’ content anchored right */}
-              <div className={`relative z-10 flex flex-col justify-end h-full px-5 py-6 lg:px-6 lg:py-7 ${idx >= 2 ? 'items-end text-right' : 'items-start text-left'}`}>
-                <div className={`flex items-center gap-2 mb-1 ${idx >= 2 ? 'flex-row-reverse' : ''}`}>
-                  <p className="text-[0.625rem] font-normal tracking-[0.28em] uppercase transition-all duration-[800ms]" style={{ color: isActive ? 'rgba(248,245,241,0.6)' : 'rgba(216,207,196,0.5)' }}>{num}</p>
-                  {pillar.badge && (
-                    <span className="text-[0.5625rem] font-normal tracking-[0.1em] uppercase text-[#F8F5F1]/80 bg-[#3B3A38]/70 px-2 py-0.5 rounded-[2px]" style={{ opacity: isActive ? 1 : 0, transition: 'opacity 800ms ease-out' }}>
-                      {pillar.badge}
-                    </span>
-                  )}
-                </div>
-                <h3 className={`text-[#F8F5F1] mt-2 flex items-baseline gap-3 ${idx >= 2 ? 'flex-row-reverse' : ''}`} style={{ fontFamily: 'var(--font-cormorant)', fontSize: isActive ? '1.75rem' : '1.5rem', fontWeight: 300, letterSpacing: '-0.01em', lineHeight: 1.2, transition: 'font-size 800ms cubic-bezier(0.4, 0, 0.2, 1)' }}><span>{pillar.name}</span>{/* @ts-ignore */}{pillar.subheading && <span className="text-[#BEB8AF] italic tracking-wide whitespace-nowrap" style={{ fontSize: isActive ? '1.25rem' : '1.125rem', transition: 'font-size 800ms cubic-bezier(0.4, 0, 0.2, 1)' }}>{pillar.subheading}</span>}</h3>
-                <div className="overflow-hidden" style={{ maxHeight: isActive ? '450px' : '0px', opacity: isActive ? 1 : 0, marginTop: isActive ? '14px' : '0px', transition: 'max-height 800ms cubic-bezier(0.4, 0, 0.2, 1), opacity 700ms ease-out, margin-top 800ms ease-out' }}>
-                  <div className={`w-8 h-px bg-[#F8F5F1]/25 mb-4 ${idx >= 2 ? 'ml-auto' : ''}`} />
-                  <p className="text-[#E8E0D6] mb-3" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.5rem', fontWeight: 300, lineHeight: 1.2 }}>{pillar.tagline}</p>
-                  <p className="text-[0.875rem] font-light text-[#BEB8AF] leading-relaxed mb-4">{pillar.body}</p>
-                  
-                  <div className={`flex flex-row flex-wrap gap-2 mb-4 ${idx >= 2 ? 'justify-end' : 'justify-start'}`}>
-                    {products.filter(p => p.category === PILLAR_CATEGORY[pillar.id]).map(p => (
-                      <Link href={`/products/${p.id}`} key={p.id} className={`group flex items-center gap-3 bg-[#F8F5F1]/5 hover:bg-[#F8F5F1]/10 p-2 rounded-sm border border-[#F8F5F1]/10 transition-colors w-full max-w-[240px] ${idx >= 2 ? 'flex-row-reverse text-right' : 'text-left'}`} onClick={(e) => e.stopPropagation()}>
-                        <div className="relative w-12 h-12 flex-shrink-0 bg-white/10 rounded-sm overflow-hidden">
-                          <Image src={p.image.src} alt={p.name} fill className="object-cover group-hover:scale-110 transition-transform duration-500" sizes="48px" />
-                        </div>
-                        <div>
-                          <p className="text-[0.75rem] text-[#F8F5F1] font-medium leading-tight line-clamp-1">{p.name}</p>
-                          <p className="text-[0.65rem] text-[#F8F5F1]/60 mt-0.5">{p.price}</p>
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
+              <div className="flex items-center justify-between gap-4 w-full md:w-auto">
+                <h3 className={`text-[#F8F5F1] md:mt-2 flex items-baseline gap-2 md:gap-3 ${right ? 'md:flex-row-reverse' : ''}`} style={{ fontFamily: 'var(--font-cormorant)', fontSize: isDesktop && isActive ? '1.75rem' : '1.5rem', fontWeight: 300, letterSpacing: '-0.01em', lineHeight: 1.2, transition: 'font-size 800ms cubic-bezier(0.4, 0, 0.2, 1)' }}><span>{pillar.name}</span>{/* @ts-ignore */}{pillar.subheading && <span className="text-[#D8CFC4] md:text-[#BEB8AF] italic tracking-wide md:whitespace-nowrap" style={{ fontSize: isDesktop && isActive ? '1.25rem' : '1.125rem', transition: 'font-size 800ms cubic-bezier(0.4, 0, 0.2, 1)' }}>{pillar.subheading}</span>}</h3>
+                <div className="md:hidden text-[#F8F5F1] transition-transform duration-500" style={{ transform: isActive ? 'rotate(180deg)' : 'rotate(0deg)' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round"/></svg>
                 </div>
               </div>
-            </article>
-          );
-        })}
-      </div>
-      {/* Mobile â€” Auto opens on scroll into view */}
-      <div className="flex flex-col gap-px md:hidden">
-        {pillars.map((pillar, idx) => (
-          <MobilePillarItem key={pillar.id} pillar={pillar} idx={idx} />
-        ))}
-      </div>
-    </>
+              <div className="overflow-hidden pr-6 md:pr-0" style={{ maxHeight: isActive ? '450px' : '0px', opacity: isActive ? 1 : 0, marginTop: isActive ? '14px' : '0px', transition: 'max-height 800ms cubic-bezier(0.4, 0, 0.2, 1), opacity 700ms ease-out, margin-top 800ms ease-out' }}>
+                <div className={`w-6 md:w-8 h-px bg-[#F8F5F1]/25 mb-3 md:mb-4 ${right ? 'md:ml-auto' : ''}`} />
+                <p className="text-[#E8E0D6] mb-2 md:mb-3" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.5rem', fontWeight: 300, lineHeight: 1.2 }}>{pillar.tagline}</p>
+                <p className="text-[0.875rem] font-light text-[#BEB8AF] leading-relaxed mb-4">{pillar.body}</p>
+
+                <div className={`flex flex-col gap-2 mb-4 md:flex-row md:flex-wrap ${right ? 'md:justify-end' : 'md:justify-start'}`}>
+                  {products.filter(p => p.category === PILLAR_CATEGORY[pillar.id]).map(p => (
+                    <Link href={`/products/${p.id}`} key={p.id} className={`group flex items-center gap-3 bg-[#F8F5F1]/5 hover:bg-[#F8F5F1]/10 p-2 rounded-sm border border-[#F8F5F1]/10 transition-colors text-left md:w-full md:max-w-[240px] ${right ? 'md:flex-row-reverse md:text-right' : ''}`} onClick={(e) => e.stopPropagation()}>
+                      <div className="relative w-12 h-12 flex-shrink-0 bg-white/10 rounded-sm overflow-hidden">
+                        <Image src={p.image.src} alt={p.name} fill className="object-cover group-hover:scale-110 transition-transform duration-500" sizes="48px" />
+                      </div>
+                      <div>
+                        <p className="text-[0.75rem] text-[#F8F5F1] font-medium leading-tight md:line-clamp-1">{p.name}</p>
+                        <p className="text-[0.65rem] text-[#F8F5F1]/60 mt-0.5"><Price price={p.price} standardPrice={p.standardPrice} /></p>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
   );
 }
 
-// â”€â”€â”€ Our Range Gallery â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Our Range Gallery ────────────────────────────────────────────────────────
 // Five products shown as a curated editorial exhibition.
 // Desktop: scroll-linked horizontal-motion (vertical scroll drives horizontal pan).
 // Mobile/reduced-motion: native horizontal swipe row.
 // Uses the canonical website-scroll-management horizontal-motion contract.
 
 function OurRangeGallery() {
-  // "Seven products, made with care" - the core range; bundles live on /shop.
+  // The core range of seven single products; kits and duos live on /shop.
   const products = singleProducts(useProducts().products);
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -816,7 +798,7 @@ function OurRangeGallery() {
     const strip = stripRef.current;
     if (!root || !viewport || !strip) return;
 
-    // â”€â”€ Ancestor-overflow patch â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── Ancestor-overflow patch ──────────────────────────────────────────────
     const patched: { el: HTMLElement; o: string; x: string; y: string }[] = [];
     const breaks = (v: string) => v === 'hidden' || v === 'auto' || v === 'scroll';
     for (
@@ -831,7 +813,7 @@ function OurRangeGallery() {
       s.overflow = 'clip';
     }
 
-    // â”€â”€ horizontal-motion init (inlined from canonical init.js) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ── horizontal-motion init (inlined from canonical init.js) ─────────────
     const priorStripWidth = strip.style.width;
     strip.style.width = '100%';
 
@@ -944,7 +926,7 @@ function OurRangeGallery() {
   }, []);
 
   return (
-    // overflow-clip on the section root â€” never overflow-hidden (breaks sticky pin)
+    // overflow-clip on the section root — never overflow-hidden (breaks sticky pin)
     <section
       ref={sectionRef}
       className="overflow-clip max-md:!h-auto border-t border-[#E9E2D7]"
@@ -954,13 +936,13 @@ function OurRangeGallery() {
       data-kite-surface-type="features"
       id="all-products"
     >
-      {/* Sticky viewport â€” h-screen, flex-col: header + products; max-md fallback: static */}
+      {/* Sticky viewport — h-screen, flex-col: header + products; max-md fallback: static */}
       <div
         ref={viewportRef}
         className="sticky top-0 h-screen flex flex-col justify-center max-md:static max-md:h-auto"
         data-scroll-viewport
       >
-        {/* Section header â€” pinned inside the viewport alongside the products */}
+        {/* Section header — pinned inside the viewport alongside the products */}
         <div className="max-w-[1200px] mx-auto w-full px-6 md:px-8 pt-12 md:pt-16 pb-8 md:pb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4 flex-shrink-0">
           <div>
             <p
@@ -986,7 +968,7 @@ function OurRangeGallery() {
           </SecondaryOutlineBtn>
         </div>
 
-        {/* Strip â€” authored as native swipe row; JS upgrades to translate on desktop */}
+        {/* Strip — authored as native swipe row; JS upgrades to translate on desktop */}
         <div
           ref={stripRef}
           className="w-full flex items-center gap-10 md:gap-14 overflow-x-auto snap-x px-6 md:px-16 pb-16 md:pb-10 will-change-transform"
@@ -1038,7 +1020,7 @@ function OurRangeGallery() {
                 />
               </div>
 
-              {/* Text â€” name + descriptor only, no price/badge/button */}
+              {/* Text — name + descriptor only, no price/badge/button */}
               <div className="flex flex-col items-center gap-2 text-center max-w-[220px]">
                 <h3
                   className="text-[#3B3A38]"
@@ -1067,7 +1049,7 @@ function OurRangeGallery() {
 // NatureFormulaSection has been replaced by the FeaturedIngredients component
 // imported from @/components/FeaturedIngredients
 
-// â”€â”€â”€ Main page â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ─── Main page ────────────────────────────────────────────────────────────────
 export default function Home() {
   const heroRef = useRef<HTMLElement>(null);
   const [heroVisible, setHeroVisible] = useState(false);
@@ -1101,7 +1083,7 @@ export default function Home() {
 
       <main className="bg-[#F8F5F1]" data-kite-page-id="home" data-kite-page-type="landing">
 
-        {/* â”€â”€ 1. HERO â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 1. HERO ──────────────────────────────────────────────────────── */}
         <section
           ref={heroRef as React.RefObject<HTMLElement>}
           className="hero hero-fullbleed"
@@ -1179,7 +1161,7 @@ export default function Home() {
         {/* Running trust banner under the hero */}
         <TrustTicker />
 
-        {/* â”€â”€ 2. FEATURED PRODUCTS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 2. FEATURED PRODUCTS ─────────────────────────────────────────── */}
         <RevealSection id="best-sellers" className="group py-16 md:py-20 bg-[#EDE7DF]" data-kite-surface="home.best-sellers" data-kite-surface-type="features">
           <div className="max-w-[1200px] mx-auto px-6 md:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -1217,7 +1199,7 @@ export default function Home() {
           </div>
         </RevealSection>
 
-        {/* â”€â”€ 3. FOUR PILLARS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 3. FOUR PILLARS ──────────────────────────────────────────────── */}
         <section id="pillars" className="py-16 md:py-20 bg-[#F8F5F1]" data-kite-surface="home.pillars" data-kite-surface-type="features">
           <div className="max-w-[1200px] mx-auto px-6 md:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -1249,10 +1231,10 @@ export default function Home() {
           </div>
         </section>
 
-        {/* â”€â”€ 4. TRUST MARKERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 4. TRUST MARKERS ─────────────────────────────────────────────── */}
         <TrustMarkersSection />
 
-        {/* â”€â”€ 5. BRAND PHILOSOPHY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 5. BRAND PHILOSOPHY ────────────────────────────────────────────── */}
         <section id="brand-philosophy" className="relative bg-[#F8F5F1] overflow-hidden" data-kite-surface="home.brand-philosophy" data-kite-surface-type="features">
           <div className="w-full">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0 items-stretch min-h-screen">
@@ -1301,7 +1283,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* â”€â”€ 6. OUR RANGE EXHIBITION GALLERY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 6. OUR RANGE EXHIBITION GALLERY ──────────────────────────────── */}
         <OurRangeGallery />
 
         {/* Expert quotes carousel - content in data/experts.ts */}
@@ -1313,16 +1295,16 @@ export default function Home() {
         {/* Certifications */}
         <Certifications />
 
-        {/* â”€â”€ 7. FEATURED INGREDIENTS â€” scroll-pinned split editorial â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 7. FEATURED INGREDIENTS — scroll-pinned split editorial ──────── */}
         <FeaturedIngredients stories={stories.stories.slice(0, 4)} />
 
-        {/* â”€â”€ 7.1 RETAILERS â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 7.1 RETAILERS ─────────────────────────────────────────────────── */}
         <RetailersSection />
 
-        {/* â”€â”€ 7.2 INSTAGRAM COMMUNITY â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 7.2 INSTAGRAM COMMUNITY ──────────────────────────────────────── */}
         <InstagramSection />
 
-        {/* â”€â”€ 8. FOUNDER NOTE â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 8. FOUNDER NOTE ──────────────────────────────────────────────── */}
         <RevealSection id="founder-note" className="py-16 md:py-20 bg-[#3B3A38]" data-kite-surface="home.founder-note" data-kite-surface-type="testimonial">
           <div className="max-w-[760px] mx-auto px-6 md:px-8 text-center">
             <p className="text-[0.625rem] font-normal tracking-[0.25em] uppercase text-[#8D9A83] mb-8">{founderNote.eyebrow}</p>
@@ -1337,7 +1319,7 @@ export default function Home() {
           </div>
         </RevealSection>
 
-        {/* â”€â”€ 9. CONTACT â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */}
+        {/* ── 9. CONTACT ───────────────────────────────────────────────────── */}
         <RevealSection id="contact" className="py-16 md:py-20" data-kite-surface="home.contact" data-kite-surface-type="contact">
           <div className="max-w-[1200px] mx-auto px-6 md:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-stretch">

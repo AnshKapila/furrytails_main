@@ -104,3 +104,132 @@ weather - covered by The Monsoon Ritual + Summer Dog Care).
 Next candidates: breed series (Labrador, German Shepherd, Pomeranian, Persian
 cat), puppy grooming basics, dog dandruff / dry skin, home remedies (neem,
 coconut oil) with evidence, dog ear cleaning.
+
+Third batch published 2026-10-15 (drafts 15-31, pages generated with
+`scripts/journal-draft-to-page.mjs`):
+
+- **Fragrance series**, one per product scent (Santal already had
+  `santal-a-primer`): Fig & Neroli, Violet Leaf & Muslin, Hinoki & Bamboo,
+  Spearmint & Sea Salt, Yuzu & White Musk, Vetiver & Cypress (khus angle).
+  Each links to its product and kits, so product pages pick them up under
+  "From the journal".
+- **Breeds:** Labrador, German Shepherd, Pomeranian, Persian cat.
+- **Care:** puppy first bath, dog dandruff & dry skin (vet boundary), ear
+  cleaning, how to dry a dog after a bath (plan #3).
+- **Buying intent:** is dog perfume safe, natural tick repellents (repellent,
+  not treatment), neem & coconut oil home remedies (plan #11).
+
+"How to keep a dog clean between baths" was not written as its own article:
+`dry-bath-vs-wet-bath-for-dogs` already owns that intent, and a second page
+would compete with it. Footer popular searches stay capped at 10 (no new
+terms added).
+
+Next candidates: Beagle / Indie (Indian pariah) / Husky grooming, kitten
+grooming, dog bath in monsoon vs winter refresh, dog nail trimming at home.
+
+## D. Marketplace keyword file (2026-10-15)
+
+From "CLAMIQUEPERSONAL Keywords file.xlsx" (Flipkart listing keywords per SKU).
+Worked into product titles, meta descriptions and FAQs (`src/data/product-seo.ts`),
+the dog/cat landing FAQs and the /shop description:
+
+- Shampoos: conditioning shampoo, gentle / mild pet shampoo, puppy shampoo,
+  cat shampoo for Persian cat, gentle cleansing / daily grooming (Fig & Neroli).
+  "Itchy skin", "hair fall control" and "tick and flea shampoo" are answered in
+  FAQs honestly (not medicated; see a vet; use Defense) - never as claims.
+- Paw Cleaner: dog paw cleaner foam, paw cleaning foam, dog foam cleaner
+  ("gel cleaner" answered: it is a foam).
+- Defense: anti tick spray for dogs (now leads the title), dog spray, daily care.
+- Refreshing Mist: dog cologne spray, pet cologne, dog refreshing spray, yuzu
+  fragrance, white musk (title now "Dog Perfume & Cologne Spray").
+- Landing: dog grooming essentials, dog coat care, pet grooming products.
+
+Deliberately not used (untrue or meaningless off-marketplace): calming shampoo,
+cat / puppy grooming spray for Defense, "coat cleanser" for Defense, pet home
+care / wellness / maintenance spray, "refresh mist for dog food". Marketplace
+listings can keep generic variants; the website copy should read naturally.
+
+**Calming (2026-10-15).** The user asked to target "calming products for pets"
+searches. Framing: products make bath time calmer (mild, skin-close scent, no
+synthetic fragrance, gentle routine, waterless option) - never "calming
+effect" or anxiety relief, which the cartons do not claim. Article
+`calm-grooming-for-anxious-pets`, plus honest "Is it a calming shampoo /
+calming spray / good for anxious pets?" FAQs on the shampoos, Refreshing Mist
+and Dry Foam, and a calming FAQ on /dog-grooming.
+
+## E. "Best in India" reviews and second keyword pass (2026-10-18)
+
+**Review series (drafts 33-44).** One "best X in India" review per product
+category, written as a genuine comparison: no prices, Furrytail at #3 (not
+labelled "our own"), a "ratings tell you what sells, the label tells you
+what's inside" paragraph, and a closing verdict checklist built only on
+carton facts. Competitors are described by their own listings (Amazon.in,
+Flipkart, Supertails, HUFT, checked 2026-10-18). No lick-safe claims.
+
+| Page | Owns the query |
+|---|---|
+| `best-dog-shampoo-in-india` | best dog shampoo in India (footer link points here) |
+| `best-dog-deodorant-spray-in-india` | dog deodorant spray, best dog perfume india |
+| `best-dog-paw-cleaner-in-india` | best dog paw cleaner |
+| `best-anti-tick-spray-for-dogs-in-india` | anti tick spray for dogs, tick spray |
+| `best-dry-shampoo-for-dogs-in-india` | dry / waterless shampoo for dogs |
+| `best-cat-shampoo-in-india` | cat shampoo, persian cat shampoo |
+| `best-shampoo-for-shih-tzu-in-india` | best shampoo for shih tzu (+ puppy, india) |
+| `best-shampoo-for-labrador-in-india` | best shampoo for labrador (+ hair fall, smelly) |
+| `best-shampoo-for-golden-retriever-in-india` | best shampoo for golden retriever |
+| `best-shampoo-for-german-shepherd-in-india` | best shampoo for german shepherd |
+| `best-puppy-shampoo-in-india` | puppy shampoo, best shampoo for puppies |
+| `how-to-remove-ticks-from-a-dog` | how to remove ticks from dog (at home, ears, permanently), ticks in house |
+
+The breed grooming guides and `ticks-fleas-and-the-indian-dog` handed their
+"best shampoo for X" / "how to remove a tick" keywords to these pages and
+link to them in the body, so the how-to and the shopping page don't compete.
+
+**Google India autocomplete, 2026-10-18** (seed terms: best dog, dog shampoo
+for, puppy shampoo, ticks on dog, dog smell, dog grooming, breed + shampoo).
+Strong buying intent we now cover: breed + "best shampoo ... in india",
+"best puppy shampoo in india", "how to remove ticks from dog at home /
+permanently / ears", "ticks in house".
+
+**Next candidates (not written yet):**
+
+1. Best shampoo for Pomeranian / Beagle / Husky in India (breed series; Husky
+   pairs with "husky in indian climate").
+2. "Sulphate-free dog shampoo: does it matter?" (queries: can i use sulfate
+   free shampoo on my dog, best sulfate free dog shampoo).
+3. "Dog smell remover: what actually works" only if
+   `how-to-get-rid-of-dog-smell-in-house` doesn't rank; queries: dog smell
+   remover spray / home remedy / car.
+4. Dog grooming kit / dog grooming essentials India (kits and bundles), if
+   the bundles get their own landing page.
+
+**Deliberately skipped:** dog itching / skin infection / hair-fall shampoo
+"best" lists (medicated intent; Furrytail makes no treatment claims), tick
+fever symptoms (veterinary content), "dog grooming near me" (local-service
+intent), dog conditioner (no product).
+
+## F. Cat keyword pass (2026-10-18)
+
+Google India autocomplete for ~30 cat seeds (cat shampoo, cat dry shampoo,
+how to bathe / clean a cat, cat smell, cat dandruff, greasy / matted fur,
+cat hair fall / shedding, persian cat, kitten shampoo, cat fleas / ticks,
+can i use dog shampoo on cats). Only Gentle Daily Shampoo and Dry Foam are
+made for cats, so pages lead with those; Defense, Paw Cleaner and Refreshing
+Mist are dog-only and are named as such.
+
+| Page (drafts 45-49) | Owns the query |
+|---|---|
+| `best-dry-shampoo-for-cats-in-india` | cat dry shampoo, waterless shampoo for cats, how to clean a cat without bathing (Dry Foam at #3) |
+| `can-i-use-dog-shampoo-on-my-cat` | can i use dog / puppy / dog flea shampoo on cats (permethrin warning) |
+| `why-does-my-cat-smell-bad` | cat smells bad (after pooping, suddenly, when scared, after bath), cat odour |
+| `cat-dandruff-and-greasy-fur` | cat dandruff (on back), greasy fur, matted fur, dandruff vs flea eggs |
+| `cat-hair-fall-vs-shedding` | cat hair fall (reason, shampoo), cat shedding (a lot, season), persian cat hair fall |
+
+**Skipped:** cat fleas / ticks treatment (no cat parasite product; vet
+territory), kitten shampoo "best" list (carton gives no kitten age), cat
+grooming near me / at home services (local intent), cat litter smell
+(not a grooming product), cat perfume (no cat fragrance product; the
+smell article says never perfume a cat).
+
+**Next cat candidates:** how to bathe a kitten (informational, vet-age
+caveats), cat grooming kit / tools guide, Indian (indie) cat care basics.

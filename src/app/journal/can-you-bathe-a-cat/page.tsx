@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -90,6 +91,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -194,6 +198,10 @@ export default function ArticlePage() {
 
             <p>
               Furrytail&rsquo;s <Link href="/products/gentle-daily-shampoo-violet-leaf-muslin" className={LINK}>Gentle Daily Shampoo</Link> is made for dogs and cats: a sensitive-skin, pH-balanced formulation cleansed with amino acid-derived surfactants and preserved with probiotics. Lather slowly, take extra care around the face, and rinse until the water runs clean.
+            </p>
+
+            <p>
+              For a wider look at what&rsquo;s on the shelf, from white-coat shampoos to Persian formulas and waterless foams, see <Link href="/journal/best-cat-shampoo-in-india" className={LINK}>the best cat shampoo in India</Link>, and for cats who won't go near water, <Link href="/journal/best-dry-shampoo-for-cats-in-india" className={LINK}>the best dry shampoo for cats</Link>. Never use a dog flea or tick product on a cat: see <Link href="/journal/can-i-use-dog-shampoo-on-my-cat" className={LINK}>can I use dog shampoo on my cat</Link>.
             </p>
 
             <h2 className="text-3xl font-display mt-16 mb-6">Cleaning a cat without a bath</h2>

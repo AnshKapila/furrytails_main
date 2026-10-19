@@ -1,5 +1,7 @@
 'use client';
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { isAdLandingPath } from '@/lib/markets';
 import { WP_URL } from '@/lib/config';
 
 // Nector reward widget. The API key is public (the stock snippet prints it in
@@ -38,7 +40,11 @@ async function fetchAuth(): Promise<NectorAuth | null> {
 }
 
 export default function NectorWidget() {
+  // The rewards widget is an India-store feature; ad landing pages skip it.
+  const onAdLanding = isAdLandingPath(usePathname());
+
   useEffect(() => {
+    if (onAdLanding) return;
     if (document.querySelector(`script[src="${LOADER_SRC}"]`)) return;
     let cancelled = false;
 
@@ -69,7 +75,7 @@ export default function NectorWidget() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [onAdLanding]);
 
   return null;
 }

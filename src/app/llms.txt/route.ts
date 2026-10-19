@@ -36,6 +36,8 @@ ${ORG_NAME} (also written "Furry Tail") is an Indian natural pet care brand maki
 - Sulphate-free: cleansed with amino acid-derived surfactants.
 - Fragrances are IFRA-compliant (within International Fragrance Association limits).
 - Vet consulted. No paid vet endorsements.
+- Grooming products, not treatments: nothing is claimed to treat skin conditions, ticks already attached, hair loss or anxiety. Defense deters ticks and fleas through scent; it does not kill them.
+- Official, dated facts and a product comparison: ${base}/brand-facts
 - Safe for cats: the Gentle Daily Shampoo (all three fragrances) and the Dry Foam Shampoo. Dogs only: Anti-Tick & Flea Spray, Paw Cleaner, Refreshing Mist.
 - Free delivery across India on every order, in 3–5 days. Unopened products can be returned within 7 days of delivery; Furrytail pays the return shipping.
 - Payment online at checkout by UPI, card or net banking. Cash on delivery is not available.
@@ -53,6 +55,7 @@ ${productLines.join('\n')}
 - [${TRAVEL_LANDING.heading.replace(/\.$/, '')}](${base}${TRAVEL_LANDING.path}): ${TRAVEL_LANDING.description}
 - [All products](${base}/shop)
 - [Ingredients, explained](${base}/ingredients)
+- [Brand facts & product comparison](${base}/brand-facts)
 
 ## Journal
 
@@ -64,6 +67,7 @@ ${FAQS.map((f) => `### ${f.question}\n\n${f.answer}`).join('\n\n')}
 
 ## Policies
 
+- [Editorial policy](${base}/editorial-policy)
 - [Shipping & Returns](${base}/shipping)
 - [FAQ](${base}/faq)
 - [Privacy Policy](${base}/privacy-policy)

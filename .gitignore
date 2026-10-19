@@ -23,3 +23,6 @@ pdp.html
 # Must not reach the build server: with GitHub deploys the whole repo is the
 # build input, and a stale cache from another machine/TS version is noise.
 tsconfig.tsbuildinfo
+
+# Runtime cache (refreshed Instagram token - a secret)
+.cache/

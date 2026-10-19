@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -92,6 +93,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -376,7 +380,7 @@ export default function ArticlePage() {
               Dog-specific shampoo matters because canine skin differs from human skin, and veterinary sources advise against using human shampoo for dogs.
             </p>
             <p>
-              For a routine bath, a gentle dog-specific cleanser can become part of a considered grooming ritual rather than something used simply because the calendar says it is time. Furry Tail&rsquo;s <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Ritual &ndash; Gentle Daily Shampoo</Link> sits naturally within that philosophy: bathing as considered everyday care, rather than bathing for the sake of a schedule. If you want to know what is in the bottle, start with <Link href="/journal/reading-the-inci-list" className="underline decoration-[#8D9A83] underline-offset-4">how to read its ingredient list</Link>, <Link href="/journal/the-probiotic-question" className="underline decoration-[#8D9A83] underline-offset-4">what its ferment-based preservation does</Link> and <Link href="/journal/santal-a-primer" className="underline decoration-[#8D9A83] underline-offset-4">why it smells of sandalwood</Link>.
+              For a routine bath, a gentle dog-specific cleanser can become part of a considered grooming ritual rather than something used simply because the calendar says it is time. Furrytail&rsquo;s <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Ritual &ndash; Gentle Daily Shampoo</Link> sits naturally within that philosophy: bathing as considered everyday care, rather than bathing for the sake of a schedule. If you want to know what is in the bottle, start with <Link href="/journal/reading-the-inci-list" className="underline decoration-[#8D9A83] underline-offset-4">how to read its ingredient list</Link>, <Link href="/journal/the-probiotic-question" className="underline decoration-[#8D9A83] underline-offset-4">what its ferment-based preservation does</Link> and <Link href="/journal/santal-a-primer" className="underline decoration-[#8D9A83] underline-offset-4">why it smells of sandalwood</Link>.
             </p>
 
             <div className="my-16">

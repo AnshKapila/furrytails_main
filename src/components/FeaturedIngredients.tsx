@@ -19,6 +19,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import SecondaryOutlineBtn from '@/components/SecondaryOutlineBtn';
 import { useProducts } from '@/hooks/useProducts';
+import Price from '@/components/Price';
 
 // ── Types ────────────────────────────────────────────────────────────────────
 
@@ -708,7 +709,9 @@ export default function FeaturedIngredients({ stories }: { stories: IngredientSt
                           wrong price - or showing one permanently if JS fails -
                           is worse than showing none. Reserves its line height
                           so the card does not jump when the price arrives. */}
-                      {liveFor(story)?.price ?? ' '}
+                      {liveFor(story) ? (
+                        <Price price={liveFor(story)!.price} standardPrice={liveFor(story)!.standardPrice} />
+                      ) : ' '}
                     </p>
 
                     <Link

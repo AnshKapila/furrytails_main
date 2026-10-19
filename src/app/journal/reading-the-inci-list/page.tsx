@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -93,6 +94,9 @@ export default function ArticlePage() {
             </div>
           </div>
 
+          <KeyTakeaways slug={SLUG} />
+
+
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
             <p className="text-[1.25rem] leading-[1.6]">
@@ -128,7 +132,7 @@ export default function ArticlePage() {
             <div className="my-16">
               <Image
                 src="/images/journal/reading-inci-list/img1.webp"
-                alt="Furry Tail Anti-Tick & Flea Spray packaging showing its full INCI ingredient list alongside a What's In It and What's Out Of It panel"
+                alt="Furrytail Anti-Tick & Flea Spray packaging showing its full INCI ingredient list alongside a What's In It and What's Out Of It panel"
                 width={1254}
                 height={1254}
                 className="w-full rounded-[2px]"
@@ -379,7 +383,7 @@ export default function ArticlePage() {
               Neither should be read in isolation.
             </p>
             <p>
-              At Furry Tail, this is the thinking behind <Link href="/ingredients" className="underline decoration-[#8D9A83] underline-offset-4"><strong>The Standard</strong></Link>: ingredients should have a reason for being there, and formulation decisions should be explainable rather than hidden behind marketing language.
+              At Furrytail, this is the thinking behind <Link href="/ingredients" className="underline decoration-[#8D9A83] underline-offset-4"><strong>The Standard</strong></Link>: ingredients should have a reason for being there, and formulation decisions should be explainable rather than hidden behind marketing language.
             </p>
             <p>
               That doesn&rsquo;t mean a shorter ingredient list is automatically better.
@@ -388,7 +392,7 @@ export default function ArticlePage() {
               It means a thoughtful formula should make sense.
             </p>
             <p>
-              Take Furry Tail&rsquo;s <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Santal &amp; White Tea Gentle Daily Shampoo</Link>. The fragrance story begins with Santal, but the formulation conversation is larger than the name on the front. The product&rsquo;s documented formulation includes <strong>Santalum Album Wood Oil</strong> and <strong>Camellia Sinensis Leaf Extract</strong>, with defined formulation ranges and documentation requirements including GC-MS for the sandalwood oil and IFRA Category 4 compliance for its rinse-off fragrance application.
+              Take Furrytail&rsquo;s <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Santal &amp; White Tea Gentle Daily Shampoo</Link>. The fragrance story begins with Santal, but the formulation conversation is larger than the name on the front. The product&rsquo;s documented formulation includes <strong>Santalum Album Wood Oil</strong> and <strong>Camellia Sinensis Leaf Extract</strong>, with defined formulation ranges and documentation requirements including GC-MS for the sandalwood oil and IFRA Category 4 compliance for its rinse-off fragrance application.
             </p>
             <p>
               That is the difference between saying an ingredient is present and being able to explain <strong>why it is present and how it is controlled</strong>. (We go deeper on that ingredient in <Link href="/journal/santal-a-primer" className="underline decoration-[#8D9A83] underline-offset-4">Santal: a primer</Link>.)

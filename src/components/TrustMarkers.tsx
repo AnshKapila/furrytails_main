@@ -21,7 +21,7 @@ export function TrustMarkerItem({ marker }: { marker: typeof TRUST_MARKERS[numbe
       role="img"
       aria-label={`${marker.label}: ${marker.caption}`}
     >
-      {/* Icon â€” lifts further and shifts to moss on hover */}
+      {/* Icon — lifts further and shifts to moss on hover */}
       <div
         style={{
           color: hovered ? '#68735F' : '#BEB8AF',
@@ -31,11 +31,11 @@ export function TrustMarkerItem({ marker }: { marker: typeof TRUST_MARKERS[numbe
       >
         {marker.icon}
       </div>
-      {/* Label â€” unified H3 styling for all cards */}
+      {/* Label — unified H3 styling for all cards */}
       <h3 className={`text-h3 transition-colors duration-[250ms] ${hovered ? 'text-[#68735F]' : 'text-[#3B3A38]'}`}>
         {marker.label}
       </h3>
-      {/* Caption â€” starts dimmer so the reveal is more noticeable */}
+      {/* Caption — starts dimmer so the reveal is more noticeable */}
       <p
         className="text-[0.625rem] font-light leading-snug max-w-[180px]"
         style={{

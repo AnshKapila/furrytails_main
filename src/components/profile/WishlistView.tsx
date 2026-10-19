@@ -4,9 +4,12 @@ import React, { useEffect, useState } from 'react';
 import { useWishlist } from '@/lib/wishlist';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useProducts } from '@/hooks/useProducts';
+import Price from '@/components/Price';
 
 export default function WishlistView() {
   const { items, toggleWishlist } = useWishlist();
+  const { products } = useProducts();
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
@@ -66,7 +69,10 @@ export default function WishlistView() {
                   </Link>
                 </h3>
                 <p className="text-[0.6875rem] text-[#68735F]" style={{ fontFamily: 'var(--font-inter)' }}>
-                  {item.price}
+                  {(() => {
+                    const live = products.find((p) => p.id === item.id);
+                    return <Price price={live?.price ?? item.price} standardPrice={live?.standardPrice} />;
+                  })()}
                 </p>
               </div>
             </div>

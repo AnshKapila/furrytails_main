@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -90,6 +91,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -248,7 +252,7 @@ export default function ArticlePage() {
             </ol>
 
             <p>
-              It absorbs surface oils, neutralises odour and leaves a light conditioning finish &ndash; with hinoki cypress and fresh bamboo, the scent of a Japanese bathhouse.
+              It absorbs surface oils, neutralises odour and leaves a light conditioning finish &ndash; with hinoki cypress and fresh bamboo, the scent of a Japanese bathhouse. To see how it compares with other waterless foams and sprays, read <Link href="/journal/best-dry-shampoo-for-dogs-in-india" className={LINK}>the best dry shampoo for dogs in India</Link>.
             </p>
 
             <h2 className="text-3xl font-display mt-16 mb-6">How to keep your dog clean between baths</h2>

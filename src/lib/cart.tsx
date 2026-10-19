@@ -11,12 +11,15 @@ import React, { createContext, useContext, useEffect, useReducer } from 'react';
 import { WP_URL } from '@/lib/config';
 import { useProducts } from '@/hooks/useProducts';
 import { parsePrice } from '@/lib/price';
+import { trackItem } from '@/lib/analytics';
+import { metaContentId } from '@/lib/meta-pixel';
 
 export interface CartItem {
   id: string;         // product id
   name: string;
   price: string;      // display price e.g. "₹28"
   priceNum: number;   // numeric value for subtotal
+  standardPrice?: string | null; // regular price while on sale; synced from the live catalog
   image: string;
   imageAlt: string;
   variantId?: string;
@@ -134,18 +137,20 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       if (!liveProduct) return item;
 
       let livePriceStr = liveProduct.price;
+      let liveStandard = liveProduct.standardPrice ?? null;
       if (item.variantId && liveProduct.variants) {
         const liveVariant = liveProduct.variants.find(v => v.id === item.variantId);
         if (liveVariant) {
           livePriceStr = liveVariant.price;
+          liveStandard = liveVariant.standardPrice ?? null;
         }
       }
 
       const livePriceNum = parsePrice(livePriceStr);
 
-      if (item.price !== livePriceStr || item.priceNum !== livePriceNum) {
+      if (item.price !== livePriceStr || item.priceNum !== livePriceNum || (item.standardPrice ?? null) !== liveStandard) {
         changed = true;
-        return { ...item, price: livePriceStr, priceNum: livePriceNum };
+        return { ...item, price: livePriceStr, priceNum: livePriceNum, standardPrice: liveStandard };
       }
       return item;
     });
@@ -214,7 +219,19 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
       drawerOpen: state.drawerOpen,
       itemCount,
       subtotal,
-      addItem: (item, qty) => dispatch({ type: 'ADD', item, qty }),
+      // Tracked here, once, so every add-to-cart button on the site is counted
+      // (GA4 and Meta) without each caller having to remember.
+      addItem: (item, qty) => {
+        dispatch({ type: 'ADD', item, qty });
+        trackItem('add_to_cart', {
+          item_id: item.id,
+          item_name: item.name,
+          item_variant: item.variantLabel,
+          price: item.priceNum,
+          quantity: qty ?? 1,
+          content_id: metaContentId(products.find((p) => p.id === item.id)),
+        }, 'INR');
+      },
       removeItem: (id, variantId) => dispatch({ type: 'REMOVE', id, variantId }),
       updateQty: (id, variantId, qty) => dispatch({ type: 'UPDATE_QTY', id, variantId, qty }),
       openDrawer: () => dispatch({ type: 'OPEN_DRAWER' }),

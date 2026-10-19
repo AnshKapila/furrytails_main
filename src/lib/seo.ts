@@ -39,25 +39,6 @@ export const DEFAULT_DESCRIPTION =
 export const HOME_META_DESCRIPTION =
   'Natural dog & cat grooming: sulphate-free shampoo, dry foam shampoo, paw cleaner & plant-based tick spray. 99.5% natural origin, probiotic-preserved.';
 
-/** Topics the site is written to rank for. Used for meta keywords and llms.txt. */
-export const KEYWORD_THEMES = [
-  'natural pet care',
-  'natural dog shampoo',
-  'natural cat shampoo',
-  'dog grooming products',
-  'cat grooming products',
-  'sulphate-free dog shampoo',
-  'paraben-free pet shampoo',
-  'probiotic pet shampoo',
-  'dry shampoo for dogs and cats',
-  'waterless dog shampoo',
-  'dog paw cleaner',
-  'natural tick and flea spray for dogs',
-  'dog coat spray',
-  'gentle shampoo for puppies and sensitive skin',
-  'pet grooming products India',
-];
-
 export const orgId = () => `${getBaseUrl()}/#organization`;
 export const websiteId = () => `${getBaseUrl()}/#website`;
 
@@ -135,10 +116,14 @@ export const OG_IMAGE = { url: '/og-default.jpg', width: 1200, height: 630, alt:
  * Open Graph for a page. Next.js replaces (does not merge) a parent's
  * openGraph when a page sets its own, so every page goes through this to keep
  * siteName, locale and a share image.
+ *
+ * Next's metadata API has no og:type of "product", so product pages pass
+ * type 'product' to get no og:type here and render <meta property="og:type" content="product" /> in the page (React hoists it into <head>).
  */
-export function pageOpenGraph(og: { url: string; title: string; description: string; type?: 'website' | 'article'; images?: { url: string; alt?: string; width?: number; height?: number }[] }) {
+export function pageOpenGraph(og: { url: string; title: string; description: string; type?: 'website' | 'article' | 'product'; images?: { url: string; alt?: string; width?: number; height?: number }[] }) {
+  const type = og.type ?? 'website';
   return {
-    type: og.type ?? 'website',
+    ...(type === 'product' ? {} : { type }),
     siteName: ORG_NAME,
     locale: 'en_IN',
     url: og.url,

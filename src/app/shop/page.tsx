@@ -14,8 +14,8 @@ export const revalidate = 300;
 
 const SHOP_TITLE = 'Pet Shampoo & Natural Grooming Products | Furrytail';
 const SHOP_DESCRIPTION =
-  'Natural pet shampoo and grooming: sulphate-free dog & cat shampoo, waterless dry foam, paw cleaner, ' +
-  'tick & flea spray and coat mist. Ships across India.';
+  'Natural pet grooming products: sulphate-free dog & cat shampoo, waterless dry foam, paw cleaner, ' +
+  'anti tick spray and dog cologne mist. Ships across India.';
 
 export async function generateMetadata(): Promise<Metadata> {
   return {

@@ -9,6 +9,9 @@ import { REELS, REELS_HEADING, type Reel } from '@/data/reels';
 
 const PREVIEW_COUNT = 6;
 
+// Product-only reels (home: false) live in the product page galleries.
+const HOME_REELS = REELS.filter((r) => r.home !== false);
+
 function SoundIcon({ muted }: { muted: boolean }) {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -103,7 +106,7 @@ function PlaceholderCard({ n }: { n: number }) {
 }
 
 export default function CommunityReels() {
-  const preview = REELS.length === 0 && process.env.NODE_ENV !== 'production';
+  const preview = HOME_REELS.length === 0 && process.env.NODE_ENV !== 'production';
   const stripRef = useRef<HTMLUListElement>(null);
   // Which arrows have somewhere to go. On wide screens all six cards fit and
   // neither shows.
@@ -127,7 +130,7 @@ export default function CommunityReels() {
     };
   }, []);
 
-  if (REELS.length === 0 && !preview) return null;
+  if (HOME_REELS.length === 0 && !preview) return null;
 
   const scroll = (dir: 1 | -1) => {
     const strip = stripRef.current;
@@ -155,7 +158,7 @@ export default function CommunityReels() {
           >
             {preview
               ? Array.from({ length: PREVIEW_COUNT }, (_, i) => <PlaceholderCard key={i} n={i + 1} />)
-              : REELS.map((reel) => <ReelCard key={reel.src} reel={reel} />)}
+              : HOME_REELS.map((reel) => <ReelCard key={reel.src} reel={reel} />)}
           </ul>
 
           {/* Arrows overlap the strip edges, vertically centred on the videos */}

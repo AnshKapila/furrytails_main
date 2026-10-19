@@ -48,6 +48,10 @@ const nextConfig = {
   // prefetch cannot leave a long-lived entry for browsers to inherit.
   expireTime: 3600,
   images: {
+    // Next's default list tops out at 3840px, so a full-width image on a large
+    // retina screen requests (and the 2-core host resizes) a 4K variant. 2048
+    // still covers a 1024px-wide slot at 2x.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
     remotePatterns: [
       {
         protocol: 'https',

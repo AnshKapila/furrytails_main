@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -91,6 +92,9 @@ export default function ArticlePage() {
             </div>
           </div>
 
+          <KeyTakeaways slug={SLUG} />
+
+
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
             <p className="text-[1.25rem] leading-[1.6]">
@@ -98,7 +102,7 @@ export default function ArticlePage() {
             </p>
 
             <p>
-              This is a practical checklist for choosing one. For the deeper reading, we&rsquo;ve written separately about <Link href="/journal/what-we-found-in-most-pet-shampoos" className={LINK}>what we found in most pet shampoos</Link> and <Link href="/journal/reading-the-inci-list" className={LINK}>how to read an INCI list</Link>.
+              This is a practical checklist for choosing one. If you want named picks, see our list of the <Link href="/journal/best-dog-shampoo-in-india" className={LINK}>best dog shampoo in India</Link> for every need. For the deeper reading, we&rsquo;ve written separately about <Link href="/journal/what-we-found-in-most-pet-shampoos" className={LINK}>what we found in most pet shampoos</Link> and <Link href="/journal/reading-the-inci-list" className={LINK}>how to read an INCI list</Link>.
             </p>
 
             <h2 className="text-3xl font-display mt-16 mb-6">Step 1: Turn the bottle around</h2>

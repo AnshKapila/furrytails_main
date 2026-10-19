@@ -203,7 +203,7 @@ export const pillars = [
 
 export const ourRange = {
   eyebrow: 'Our range',
-  heading: 'Seven products, made with care.',
+  heading: 'The core range, made with care.',
 };
 
 // ── All Products ─────────────────────────────────────────────────────────────
@@ -228,7 +228,7 @@ export const founderNote = {
   pullQuote:
     'We are not trying to build the largest pet care brand. We are trying to build the most honest one.',
   body:
-    'When people try Furrytail, we will share their words here - without editing them, without cherry-picking. For now, this is where we hold that intention.',
+    'As customers review Furrytail, we will share their words here - without editing them, without cherry-picking.',
   attribution: null,
 };
 
@@ -516,7 +516,9 @@ export const footer = {
     { label: 'Our Story', href: '/about' },
     { label: 'Our Ingredients', href: '/ingredients' },
     { label: 'Journal', href: '/journal' },
-        { label: 'Contact', href: '/#contact' },
+    { label: 'Brand Facts & Press', href: '/brand-facts' },
+    { label: 'Editorial Policy', href: '/editorial-policy' },
+    { label: 'Contact', href: '/#contact' },
   ],
   legalLinks: [
     { label: 'Shipping & Returns', href: '/shipping' },

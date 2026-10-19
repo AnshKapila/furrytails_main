@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -97,6 +98,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -219,7 +223,7 @@ export default function ArticlePage() {
               A Natural Origin Index is a way of quantifying natural-origin contribution under that framework. It is not a universal score for how good a product is.
             </p>
             <p>
-              Furry Tail&rsquo;s approved product claim is:
+              Furrytail&rsquo;s approved product claim is:
             </p>
             <p className="font-medium text-[1.125rem] text-center">
               99.5% Natural Origin Index per ISO 16128-2
@@ -286,7 +290,7 @@ export default function ArticlePage() {
             </div>
 
             <p>
-              At Furry Tail, the useful question is not how many ingredients can be described as natural. It is whether the formulation has a clear purpose and whether its claims can be explained responsibly.
+              At Furrytail, the useful question is not how many ingredients can be described as natural. It is whether the formulation has a clear purpose and whether its claims can be explained responsibly.
             </p>
             <p>
               That means treating ingredient transparency as more than a decorative list on packaging. It means distinguishing origin from function, formulation rationale from clinical evidence, and a technical index from a safety guarantee.

@@ -5,6 +5,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useProducts } from '@/hooks/useProducts';
 import type { WooProduct } from '@/services/types';
+import Price from '@/components/Price';
+import { track } from '@/lib/analytics';
 
 // Search terms that should match each product (name + category)
 function matches(query: string, product: WooProduct): boolean {
@@ -51,6 +53,14 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
     ? products.filter((p) => matches(query, p))
     : [];
   const hasQuery = query.trim().length > 0;
+
+  // Count a search once the visitor stops typing, not on every keystroke.
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 3) return;
+    const t = setTimeout(() => track('search', { search_term: q }), 1200);
+    return () => clearTimeout(t);
+  }, [query]);
 
   return (
     <>
@@ -161,7 +171,7 @@ export default function SearchOverlay({ open, onClose }: SearchOverlayProps) {
                           className="text-[0.75rem] font-normal text-[#8D9A83]"
                           style={{ fontFamily: 'var(--font-inter)' }}
                         >
-                          {product.price}
+                          <Price price={product.price} standardPrice={product.standardPrice} />
                         </p>
                       </div>
                     </Link>

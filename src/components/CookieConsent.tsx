@@ -3,13 +3,18 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Script from 'next/script';
+import MetaPixel from '@/components/MetaPixel';
 
-// Cookie consent: Google Analytics loads only after the visitor clicks Accept.
+// Cookie consent: Google Analytics and the Meta Pixel load only after the
+// visitor clicks Accept.
 // The choice lives in localStorage; the Cookie Policy page can reopen the
 // banner through CookieChoiceButton (the RESET_EVENT below).
 
 const GA_ID = 'G-V1STLY9M7V';
-const STORAGE_KEY = 'ft_cookie_consent';
+// v2: the Meta Pixel was added (Oct 2026). A choice made under the old,
+// analytics-only wording does not cover advertising cookies, so everyone is
+// asked again.
+const STORAGE_KEY = 'ft_cookie_consent_v2';
 export const RESET_EVENT = 'ft:cookie-consent-reset';
 
 type Choice = 'accepted' | 'declined';
@@ -31,13 +36,13 @@ function saveChoice(choice: Choice) {
   }
 }
 
-/** Expire Google Analytics' cookies on this domain and its parent. */
+/** Expire Google Analytics' and Meta's cookies on this domain and its parent. */
 function clearAnalyticsCookies() {
   const host = window.location.hostname;
   const domains = ['', host, `.${host.replace(/^www\./, '')}`];
   document.cookie.split(';').forEach((c) => {
     const name = c.split('=')[0].trim();
-    if (name === '_ga' || name.startsWith('_ga_') || name === '_gid') {
+    if (name === '_ga' || name.startsWith('_ga_') || name === '_gid' || name === '_fbp' || name === '_fbc') {
       domains.forEach((d) => {
         document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`;
       });
@@ -65,6 +70,7 @@ export default function CookieConsent() {
       // documented opt-out flag) - otherwise it rewrites its session cookie
       // before the reload - then clear its cookies and reload.
       (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
+      window.fbq?.('consent', 'revoke');
       clearAnalyticsCookies();
       window.location.reload();
     }
@@ -83,6 +89,7 @@ export default function CookieConsent() {
               gtag('config', '${GA_ID}');
             `}
           </Script>
+          <MetaPixel />
         </>
       )}
 
@@ -95,7 +102,7 @@ export default function CookieConsent() {
           style={{ fontFamily: 'var(--font-inter)' }}
         >
           <p className="text-[0.8125rem] font-light leading-[1.55] text-[#F8F5F1]/90 flex-1">
-            We use analytics cookies to understand how the site is used. They only load if you accept.{' '}
+            We use analytics and advertising cookies (Google Analytics, Meta Pixel) to understand how the site is used and to measure our ads. They only load if you accept.{' '}
             <Link href="/cookie-settings" className="underline underline-offset-4 decoration-[#F8F5F1]/40 hover:decoration-[#F8F5F1]">
               Cookie Policy
             </Link>

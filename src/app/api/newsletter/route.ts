@@ -2,11 +2,17 @@ import { NextResponse } from 'next/server';
 
 export async function POST(req: Request) {
   try {
-    const { email } = await req.json();
+    const { email, market, interest } = await req.json();
 
     if (!email || !email.includes('@')) {
       return NextResponse.json({ ok: false, error: 'Invalid email' }, { status: 400 });
     }
+
+    // US ad landing pages send market "us" and the product slug, so the launch
+    // list can be segmented by market and product. Only known shapes are kept.
+    const signupMarket = market === 'us' || market === 'in' ? market : undefined;
+    const signupInterest =
+      typeof interest === 'string' && /^[a-z0-9-]{1,60}$/.test(interest) ? interest : undefined;
 
     const BRAZE_API_KEY = process.env.BRAZE_API_KEY;
     const BRAZE_REST_ENDPOINT = process.env.BRAZE_REST_ENDPOINT || 'https://rest.iad-01.braze.com';
@@ -24,6 +30,9 @@ export async function POST(req: Request) {
             {
               email: email,
               email_subscribe: 'opted_in',
+              ...(signupMarket ? { signup_market: signupMarket } : {}),
+              ...(signupInterest ? { signup_interest: signupInterest } : {}),
+              ...(signupMarket === 'us' ? { us_launch_waitlist: true } : {}),
             }
           ]
         })
@@ -34,7 +43,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ ok: false, error: 'Failed to subscribe' }, { status: 500 });
       }
     } else {
-      console.log('Newsletter signup:', email, '(Braze API key missing, just logging)');
+      console.log('Newsletter signup:', email, signupMarket ?? '', signupInterest ?? '', '(Braze API key missing, just logging)');
     }
 
     return NextResponse.json({ ok: true });

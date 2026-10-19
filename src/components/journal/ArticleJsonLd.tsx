@@ -2,6 +2,7 @@ import { getBaseUrl } from '@/lib/site-url';
 import { ARTICLE_AUTHORS, PUBLISHER_NAME, articlePath, getArticle } from '@/lib/journal';
 import { faqPlainText, type Faq } from './ArticleFaqs';
 import { logoUrl } from '@/lib/seo';
+import { JOURNAL_TAKEAWAYS } from '@/data/journal-takeaways';
 
 // BlogPosting + BreadcrumbList + FAQPage for one article, emitted as a single
 // @graph so search engines and AI crawlers read them as related entities.
@@ -25,6 +26,7 @@ export default function ArticleJsonLd({ slug, faqs }: { slug: string; faqs: Faq[
       url,
       headline: a.title.replace(/\.$/, ''),
       description: a.description,
+      ...(JOURNAL_TAKEAWAYS[slug]?.length ? { abstract: JOURNAL_TAKEAWAYS[slug].join(' ') } : {}),
       image: {
         '@type': 'ImageObject',
         url: `${base}${a.image.src}`,

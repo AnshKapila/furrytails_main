@@ -41,11 +41,35 @@ const shampooFaqs = ({ fragrance, scent, inciBotanicals }: ShampooFacts): Faq[] 
   },
   {
     q: 'Is it suitable for dogs with sensitive skin?',
-    a: 'Yes - it is a sensitive-skin, pH-balanced formulation with colloidal oatmeal, aloe vera and vegetable glycerin. If irritation occurs, stop using it and consult your vet.',
+    a: 'Yes - it is a mild, gentle pet shampoo: a sensitive-skin, pH-balanced formulation with colloidal oatmeal, aloe vera and vegetable glycerin. If irritation occurs, stop using it and consult your vet.',
+  },
+  {
+    q: 'Is it a conditioning shampoo?',
+    a: 'Yes - it is a conditioning dog and cat shampoo, so most coats need no separate conditioner. A guar conditioner with camellia oil and vitamin E leaves the coat softer, while glycerin and aloe vera help keep the skin hydrated - gentle cleansing for daily grooming, not a heavy, coating formula.',
   },
   {
     q: 'Can I use it on my cat?',
     a: 'Yes. The Gentle Daily Shampoo is made for dogs and cats. Lather slowly, keep clear of the eyes, take extra care around the face and rinse until the water runs clean.',
+  },
+  {
+    q: 'Is it a good cat shampoo for a Persian cat?',
+    a: 'Yes - it is made for cats as well as dogs, and it rinses cleanly out of a long, dense coat. Comb out every tangle before the bath, lather lightly, rinse very thoroughly and dry right down to the skin. Our [Persian cat grooming guide](/journal/persian-cat-grooming-at-home) covers the full routine.',
+  },
+  {
+    q: 'Can I use it as a puppy shampoo?',
+    a: 'For puppies over 12 weeks, yes - it is a mild, pH-balanced shampoo made for sensitive skin. Consult your vet for younger puppies. Keep the first baths short, warm and calm: [your puppy’s first bath](/journal/puppy-first-bath-and-grooming-basics) walks through it.',
+  },
+  {
+    q: 'Is it a dog shampoo for itchy skin or hair fall?',
+    a: 'It is a gentle daily shampoo, not a medicated treatment. Harsh, sulphate-heavy shampoos and poor rinsing can leave skin dry, and a sulphate-free, pH-balanced formula avoids that - but persistent itching, flaking or hair falling out in patches needs a vet. See [dog dandruff and dry skin](/journal/dog-dandruff-and-dry-skin) and [dog hair fall vs shedding](/journal/dog-hair-fall-vs-shedding).',
+  },
+  {
+    q: 'Is it a calming shampoo for dogs?',
+    a: 'It is not a treatment for anxiety, but it is made for a calmer bath. The scent is mild and skin-close, with no synthetic fragrance, so it won’t overwhelm a sensitive nose, and the low-lather formula rinses quickly. Pair it with a slow, gentle routine: [calm grooming for anxious pets](/journal/calm-grooming-for-anxious-pets) shows how. Violet Leaf & Muslin is the softest of the three scents.',
+  },
+  {
+    q: 'Is it a tick and flea shampoo?',
+    a: 'No. It washes the coat; it does not treat or repel ticks. For tick season, use [Defense Anti-Tick & Flea Spray](/products/anti-tick-flea-spray) before walks, and see your vet for an active tick or flea problem.',
   },
   {
     q: 'Why does this dog shampoo lather less?',
@@ -75,14 +99,21 @@ const shampooFaqs = ({ fragrance, scent, inciBotanicals }: ShampooFacts): Faq[] 
 
 // The Complete Ritual: one Gentle Daily Shampoo plus Defense, Paw Cleaner and
 // Refreshing Mist. Three products, one per shampoo scent.
-const completeRitual = ({ fragrance, scent }: Omit<ShampooFacts, 'inciBotanicals'>): ProductSeo => ({
+// The three sets differ only in the shampoo's scent, so each page leads with
+// what that scent is made of (from the carton INCI) - otherwise the three
+// pages are near-duplicates.
+const completeRitual = ({ fragrance, scent, inciBotanicals, notes }: ShampooFacts & { notes: string }): ProductSeo => ({
   title: `Complete Ritual – ${fragrance} Dog Kit | Furrytail`,
   description:
-    `Dog grooming kit: ${fragrance} Gentle Daily Shampoo, Defense tick & flea spray, Paw Cleaner and Refreshing Mist. The whole routine.`,
+    `${fragrance} dog grooming kit: shampoo with ${notes}, plus Defense tick spray, Paw Cleaner and Refreshing Mist.`,
   faqs: [
     {
       q: 'What is in The Complete Ritual?',
       a: `The whole Furrytail routine in four products: [${fragrance} Gentle Daily Shampoo](/products/gentle-daily-shampoo-${scent}) (250 ml), [Defense Anti-Tick & Flea Spray](/products/anti-tick-flea-spray) (Vetiver & Cypress, 100 ml), [Paw Cleaner](/products/paw-cleaner) (Spearmint & Sea Salt, 150 ml) and [Refreshing Mist](/products/refreshing-mist) (Yuzu & White Musk, 100 ml).`,
+    },
+    {
+      q: `What gives the ${fragrance} shampoo its scent?`,
+      a: `${notes.charAt(0).toUpperCase() + notes.slice(1)} - on the carton as ${inciBotanicals}. It is IFRA-compliant, with no synthetic fragrance, and stays close to the coat for up to 48 hours. Defense, the Paw Cleaner and Refreshing Mist keep their own scents, so this is the only part of the set that changes.`,
     },
     {
       q: 'How do I use it?',
@@ -209,9 +240,24 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     moment: 'Defense before a walk in grass and woods; Dry Foam Shampoo for the coat afterwards.',
     more: 'The [Travel Kit](/products/travel-kit-bundle) adds the Paw Cleaner and Refreshing Mist - all four waterless essentials.',
   }),
-  'the-complete-ritual-santal-white-tea': completeRitual({ fragrance: 'Santal & White Tea', scent: 'santal-white-tea' }),
-  'the-complete-ritual-fig-neroli': completeRitual({ fragrance: 'Fig & Neroli', scent: 'fig-neroli' }),
-  'the-complete-ritual-violet-leaf-muslin': completeRitual({ fragrance: 'Violet Leaf & Muslin', scent: 'violet-leaf-muslin' }),
+  'the-complete-ritual-santal-white-tea': completeRitual({
+    fragrance: 'Santal & White Tea',
+    scent: 'santal-white-tea',
+    inciBotanicals: 'Camellia Sinensis Leaf Extract, Santalum Album Oil',
+    notes: 'sandalwood oil and white tea leaf extract',
+  }),
+  'the-complete-ritual-fig-neroli': completeRitual({
+    fragrance: 'Fig & Neroli',
+    scent: 'fig-neroli',
+    inciBotanicals: 'Ficus Carica Fruit Extract, Citrus Aurantium Amara Flower Oil',
+    notes: 'fig fruit extract and neroli (bitter orange blossom) oil',
+  }),
+  'the-complete-ritual-violet-leaf-muslin': completeRitual({
+    fragrance: 'Violet Leaf & Muslin',
+    scent: 'violet-leaf-muslin',
+    inciBotanicals: 'Viola Odorata Leaf Extract, Muslin Essential Oil',
+    notes: 'violet leaf extract and muslin essential oil',
+  }),
   'travel-kit-bundle': {
     title: "Travel Kit Bundle – Waterless Dog Grooming Kit | Furrytail",
     description:
@@ -294,9 +340,9 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     ],
   },
   'gentle-daily-shampoo-santal-white-tea': {
-    title: 'Santal & White Tea Sulphate-Free Dog Shampoo | Furrytail',
+    title: 'Santal & White Tea Dog & Cat Shampoo | Furrytail',
     description:
-      'Sulphate-free dog & cat shampoo cleansed with amino acids, preserved with probiotics. pH-balanced for sensitive skin. Santal & White Tea, 250 ml.',
+      'Gentle conditioning shampoo for dogs & cats: sulphate-free, cleansed with amino acids, preserved with probiotics, pH-balanced. Santal & White Tea, 250 ml.',
     faqs: shampooFaqs({
       fragrance: 'Santal & White Tea',
       scent: 'santal-white-tea',
@@ -304,9 +350,9 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     }),
   },
   'gentle-daily-shampoo-fig-neroli': {
-    title: 'Fig & Neroli Sulphate-Free Dog Shampoo | Furrytail',
+    title: 'Fig & Neroli Sulphate-Free Dog & Cat Shampoo | Furrytail',
     description:
-      'Sulphate-free dog & cat shampoo cleansed with amino acids, preserved with probiotics. pH-balanced for sensitive skin. Fig & Neroli, 250 ml.',
+      'Sulphate-free conditioning shampoo for dogs & cats: gentle cleansing for daily grooming, amino acid cleansed, probiotic-preserved. Fig & Neroli, 250 ml.',
     faqs: shampooFaqs({
       fragrance: 'Fig & Neroli',
       scent: 'fig-neroli',
@@ -314,9 +360,9 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     }),
   },
   'gentle-daily-shampoo-violet-leaf-muslin': {
-    title: 'Violet Leaf & Muslin Sulphate-Free Dog Shampoo | Furrytail',
+    title: 'Violet Leaf & Muslin Dog & Cat Shampoo | Furrytail',
     description:
-      'Sulphate-free dog & cat shampoo cleansed with amino acids, preserved with probiotics. pH-balanced for sensitive skin. Violet Leaf & Muslin, 250 ml.',
+      'Gentle conditioning shampoo for dogs & cats: sulphate-free, cleansed with amino acids, preserved with probiotics, pH-balanced. Violet Leaf & Muslin, 250 ml.',
     faqs: shampooFaqs({
       fragrance: 'Violet Leaf & Muslin',
       scent: 'violet-leaf-muslin',
@@ -341,6 +387,10 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
         a: 'Yes. It is a waterless foam that refreshes between bath days - absorbing surface oils, neutralising odour and leaving a light conditioning finish without a drop of water. No tub, no towelling.',
       },
       {
+        q: 'Is it good for anxious pets who hate baths?',
+        a: 'Often, yes. It cleans the coat with your hands - no tub, no running water, no dryer - which many nervous dogs and cats find far less stressful than a bath. The hinoki and bamboo scent is quiet. It is not a calming treatment; see [calm grooming for anxious pets](/journal/calm-grooming-for-anxious-pets) for a gentler routine, and your vet if handling causes real distress.',
+      },
+      {
         q: 'Can I use it as a dry shampoo for cats?',
         a: 'Yes. It is made for dogs and cats, and it is a no-rinse, leave-on safe formula - useful for cats who hate water. Avoid contact with the eyes.',
       },
@@ -359,10 +409,18 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     ],
   },
   'refreshing-mist': {
-    title: 'Refreshing Mist – Dog Perfume & Coat Spray | Furrytail',
+    title: 'Dog Perfume & Cologne Spray – Refreshing Mist | Furrytail',
     description:
-      'A light dog perfume spray: IFRA-compliant, leave-on coat mist in Yuzu & White Musk that dries in seconds and lingers. Wear it daily. For dogs, 100 ml.',
+      'Dog perfume & cologne spray: a light, refreshing mist in Yuzu & White Musk. IFRA-compliant, leave-on, dries in seconds and lingers. For dogs, 100 ml.',
     faqs: [
+      {
+        q: 'Is it a dog cologne?',
+        a: 'Yes - Refresh is a pet cologne for dogs: a light dog cologne spray and dog refreshing spray in one, that freshens the coat between baths. Yuzu fragrance opens bright and citrus; white musk from ambrette seed settles warm and close to the coat. It is water-based rather than alcohol-heavy, so it is gentler than a human cologne. [Yuzu & White Musk](/journal/yuzu-and-white-musk-scent-notes) tells the story of the scent, and [is dog perfume safe?](/journal/is-dog-perfume-safe) covers how to use one.',
+      },
+      {
+        q: 'Is it a calming spray for dogs?',
+        a: 'No - it is a light fragrance, not a calming treatment. It is water-based and soft, made for the close, quiet moments, like the evening cuddle on the sofa. Use 3–5 sprays from 25 cm, never near the face, and skip it on days your dog seems unsettled. For anxiety, talk to your vet; [calm grooming for anxious pets](/journal/calm-grooming-for-anxious-pets) covers what does help at bath time.',
+      },
       {
         q: 'Is it good for travelling with my pet?',
         a: "Yes - a few sprays on arrival freshen a coat that smells of the journey, ready for the next cuddle or family hello. 100 ml, for dogs. See [travel essentials](/travel-essentials), or get all four in the [Travel Kit](/products/travel-kit-bundle).",
@@ -398,10 +456,14 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     ],
   },
   'paw-cleaner': {
-    title: 'Paw Cleaner for Dogs – No-Rinse Paw Foam | Furrytail',
+    title: 'Dog Paw Cleaner Foam – No-Rinse Paw Care | Furrytail',
     description:
-      'No-rinse dog paw cleaner foam with spearmint & sea salt, amino acid surfactants and probiotic preservation. Use after every walk. For dogs, 150 ml.',
+      'No-rinse dog paw cleaner: a paw cleaning foam with spearmint & sea salt, amino acid cleansers and probiotic preservation. After every walk. 150 ml.',
     faqs: [
+      {
+        q: 'Is it a foam or a gel paw cleaner?',
+        a: 'A foam. Remedy Paw Cleaner is a no-rinse dog foam cleaner: it pumps out as a light paw cleaning foam that spreads between the pads without dripping, then wipes away clean - no gel residue left on the paws.',
+      },
       {
         q: 'Is it good for travelling with my pet?',
         a: "Yes - clean paws at every pit stop before your dog gets back in the car, and before they settle on a hotel bed. The 150 ml no-rinse foam takes one pump and thirty seconds. See [travel essentials](/travel-essentials), or get all four in the [Travel Kit](/products/travel-kit-bundle).",
@@ -429,10 +491,14 @@ export const PRODUCT_SEO: Record<string, ProductSeo> = {
     ],
   },
   'anti-tick-flea-spray': {
-    title: 'Natural Tick Spray for Dogs – Anti-Tick & Flea | Furrytail',
+    title: 'Anti Tick Spray for Dogs – Natural Tick & Flea | Furrytail',
     description:
-      'Natural tick & flea spray for dogs with vetiver, cypress and neem. No permethrin, pyrethroids, DEET or fipronil. Spray before every walk. 100 ml.',
+      'Natural anti tick spray for dogs with vetiver, cypress and neem. No permethrin, pyrethroids, DEET or fipronil. Spray before every walk. 100 ml.',
     faqs: [
+      {
+        q: 'Is it an everyday dog spray?',
+        a: 'Yes - Defense is a 100 ml anti tick spray for dogs, made to be used before every walk in tick-active places, as part of a daily dog care routine. It is a plant-based protection spray that works through scent, with a light vetiver and cypress fragrance rather than a chemical smell. [The story of the scent](/journal/vetiver-and-cypress-scent-notes) explains each note.',
+      },
       {
         q: 'Is it good for travelling with my pet?',
         a: "Yes - a new place means new grass and new trails. Spray before walks in places your dog hasn’t been, and let it dry completely before walking. 100 ml, for dogs. See [travel essentials](/travel-essentials), or get all four in the [Travel Kit](/products/travel-kit-bundle).",

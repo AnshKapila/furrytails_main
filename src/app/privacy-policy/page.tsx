@@ -76,8 +76,9 @@ const sections: PolicySection[] = [
         label: 'When you browse',
         body: (
           <p>
-            If you accept analytics cookies: pages visited, the device and browser you use, your approximate location (city level)
-            and how you arrived on the site, collected through Google Analytics. Your cart and wishlist are stored only in your own
+            If you accept cookies: pages visited, the device and browser you use, your approximate location (city level) and how
+            you arrived on the site, collected through Google Analytics; and the pages and products you viewed, what you added to your
+            cart and when you started checkout, shared with Meta through the Meta Pixel to measure and target our ads. Your cart and wishlist are stored only in your own
             browser. See our{' '}
             <Link href="/cookie-settings" className={POLICY_LINK}>Cookie Policy</Link>.
           </p>
@@ -139,6 +140,7 @@ const sections: PolicySection[] = [
               <li>Courier and logistics partners - delivering your order (name, address, phone)</li>
               <li>Our website and store hosting providers</li>
               <li>Google Analytics - website usage statistics</li>
+              <li>Meta (Facebook and Instagram) - measuring and showing our ads, if you accept cookies; our store also reports completed orders</li>
               <li>Nector - the rewards programme</li>
               <li>Our email providers - newsletters and contact-form messages</li>
               <li>WhatsApp (Meta) - if you message us there</li>
@@ -243,7 +245,7 @@ export default function PrivacyPolicyPage() {
     <PolicyPage
       pageId="privacy-policy"
       title="Privacy Policy"
-      lastUpdated="2026-10-13"
+      lastUpdated="2026-10-19"
       intro={
         <p>
           What personal data Furrytail collects when you shop with us, why, who it is shared with, and the rights you have over it.

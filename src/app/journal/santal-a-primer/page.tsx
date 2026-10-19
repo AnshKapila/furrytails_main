@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -41,8 +42,8 @@ const FAQS: Faq[] = [
     a: 'IFRA Standards are a fragrance-industry risk-management framework that can restrict, prohibit or specify conditions for certain fragrance materials depending on their safe use. Compliance relates to the intended product category and concentration; it is not a blanket statement that an ingredient is safe in every application.',
   },
   {
-    q: 'Does Furry Tail’s Santal & White Tea contain sandalwood oil?',
-    a: 'Yes. The formulation specification identifies Santalum Album Wood Oil as the sandalwood component of [Santal & White Tea](/products/gentle-daily-shampoo-santal-white-tea) and specifies GC-MS documentation and IFRA Category 4 compliance for its rinse-off application. The product is part of Furry Tail’s Gentle Daily Shampoo range for dogs and cats.',
+    q: 'Does Furrytail’s Santal & White Tea contain sandalwood oil?',
+    a: 'Yes. The formulation specification identifies Santalum Album Wood Oil as the sandalwood component of [Santal & White Tea](/products/gentle-daily-shampoo-santal-white-tea) and specifies GC-MS documentation and IFRA Category 4 compliance for its rinse-off application. The product is part of Furrytail’s Gentle Daily Shampoo range for dogs and cats.',
   },
 ];
 
@@ -90,6 +91,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -251,7 +255,7 @@ export default function ArticlePage() {
               IFRA Standards provide a risk-management framework for fragrance ingredients, including restrictions, specifications or prohibitions where appropriate. They are not a universal declaration that an ingredient is &ldquo;safe&rdquo; in every circumstance; their application depends on the intended use and concentration.
             </p>
             <p>
-              For Furry Tail, the distinction becomes practical.
+              For Furrytail, the distinction becomes practical.
             </p>
             <p>
               The locked <Link href="/products/gentle-daily-shampoo-santal-white-tea" className={LINK}>Santal &amp; White Tea</Link> formulation specifies <strong>Santalum Album Wood Oil</strong> as the sandalwood ingredient, with GC-MS documentation required and an IFRA Category 4 requirement for the rinse-off application. The formulation specification also identifies the oil as natural rather than synthetic.
@@ -279,7 +283,7 @@ export default function ArticlePage() {
               It is warm without being loud. Woody without becoming austere. Familiar without feeling ordinary.
             </p>
             <p>
-              In <Link href="/products/gentle-daily-shampoo-santal-white-tea" className={LINK}>Santal &amp; White Tea Gentle Daily Shampoo</Link>, sandalwood forms part of the fragrance identity alongside <strong>Camellia sinensis leaf extract</strong>, the white tea component. Furry Tail&rsquo;s formulation documentation specifies Santalum Album Wood Oil at 0.05&ndash;0.1% and white tea extract at 0.1&ndash;0.3%.
+              In <Link href="/products/gentle-daily-shampoo-santal-white-tea" className={LINK}>Santal &amp; White Tea Gentle Daily Shampoo</Link>, sandalwood forms part of the fragrance identity alongside <strong>Camellia sinensis leaf extract</strong>, the white tea component. Furrytail&rsquo;s formulation documentation specifies Santalum Album Wood Oil at 0.05&ndash;0.1% and white tea extract at 0.1&ndash;0.3%.
             </p>
             <p>
               The purpose is not to turn a bath product into a dermatological treatment.
@@ -288,7 +292,7 @@ export default function ArticlePage() {
               It is to make an <Link href="/journal/the-monsoon-ritual" className="underline decoration-[#8D9A83] underline-offset-4">everyday grooming ritual</Link> feel considered &ndash; from the ingredient choice to the fragrance experience to the way the formula is documented.
             </p>
             <p>
-              That philosophy sits behind the wider Furry Tail approach: <Link href="/ingredients" className={LINK}>every ingredient should have a reason for being there</Link>.
+              That philosophy sits behind the wider Furrytail approach: <Link href="/ingredients" className={LINK}>every ingredient should have a reason for being there</Link>.
             </p>
 
             <h2 className="text-3xl font-display mt-16 mb-6">What to look for when you see &ldquo;sandalwood&rdquo; on a label</h2>
@@ -369,7 +373,7 @@ export default function ArticlePage() {
               Behind the quiet woody note is a tree, a heartwood, a distillation process, a distinctive chemical profile and an entire world of natural and synthetic alternatives. There is tradition here, but also modern analytical science. There is fragrance, but also formulation discipline.
             </p>
             <p>
-              For Furry Tail, that balance is the point.
+              For Furrytail, that balance is the point.
             </p>
             <p className="font-medium text-xl italic mt-8 text-center">
               Santal is not simply about making a pet smell good. It is about understanding what we choose to put into a grooming ritual &ndash; and being able to explain why.

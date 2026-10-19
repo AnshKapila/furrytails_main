@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Furrytail — Store Scope
  * Description: Keeps store.furrytailjoy.com to checkout/cart/account only. Redirects browsing to the storefront and noindexes the subdomain.
- * Version:     1.0.0
+ * Version:     1.1.0
  *
  * INSTALL: upload to wp-content/mu-plugins/ft-store-scope.php
  *
@@ -102,6 +102,14 @@ function ft_store_scope_target() {
 
 	if ( 0 === strpos( $path, '/shop' ) || 0 === strpos( $path, '/product-category' ) ) {
 		return FT_STOREFRONT_URL . '/shop';
+	}
+
+	// Anything else keeps its path: storefront URLs requested on this host
+	// (/products/paw-cleaner, /journal/..., /about) land on the same page there
+	// rather than all collapsing onto the home page. Unknown paths get the
+	// storefront's 404, which is the honest answer.
+	if ( is_string( $path ) && preg_match( '#^/[A-Za-z0-9/_.-]*$#', $path ) && false === strpos( $path, '..' ) ) {
+		return FT_STOREFRONT_URL . $path;
 	}
 
 	return FT_STOREFRONT_URL . '/';

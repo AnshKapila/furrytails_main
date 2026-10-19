@@ -369,7 +369,7 @@ function ShopContent({ products }: { products: WooProduct[] }) {
           </span>
         </h1>
         <p className="text-[1rem] md:text-[1.125rem] font-light text-[#68735F] leading-[1.6] max-w-2xl">
-          Seven products. Four rituals. One formula standard. Every shampoo, spray and cleaner in the Furrytail range is made to the same natural-origin standard - a 99.5% Natural Origin Index calculated per ISO 16128-2 - and none of them cut corners on preservation.
+          Seven core products, plus the kits and duos built from them. One formula standard. Every shampoo, spray and cleaner in the Furrytail range is made to the same natural-origin standard - a 99.5% Natural Origin Index calculated per ISO 16128-2 - and none of them cut corners on preservation.
         </p>
         <p className="mt-6 text-[0.8125rem] tracking-[0.04em] text-[#3B3A38]/70">
           Shopping for one pet?{' '}

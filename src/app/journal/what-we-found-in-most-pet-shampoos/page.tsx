@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -30,7 +31,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Can cats use dog shampoo?",
-    a: "Only when the specific product is explicitly formulated and labelled for cats as well as dogs. Cats have different metabolic and grooming considerations, so a product suitable for dogs should not automatically be assumed to be suitable for cats. Furry Tail's current [Gentle Daily Shampoo](/products/gentle-daily-shampoo-santal-white-tea) range is designated for dogs and cats.",
+    a: "Only when the specific product is explicitly formulated and labelled for cats as well as dogs. Cats have different metabolic and grooming considerations, so a product suitable for dogs should not automatically be assumed to be suitable for cats. Furrytail's current [Gentle Daily Shampoo](/products/gentle-daily-shampoo-santal-white-tea) range is designated for dogs and cats.",
   },
   {
     q: "Are essential oils safe in pet shampoo?",
@@ -93,6 +94,9 @@ export default function ArticlePage() {
             </div>
           </div>
 
+          <KeyTakeaways slug={SLUG} />
+
+
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
             <p className="text-[1.25rem] leading-[1.6]">
@@ -152,7 +156,7 @@ export default function ArticlePage() {
               That does not mean every sulphate is automatically dangerous, or that every unfamiliar surfactant is better. It means formulation matters.
             </p>
             <p>
-              Amino acid surfactants and other mild surfactant systems can be designed to cleanse effectively while taking a gentler approach to the skin. Furry Tail's <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Gentle Daily Shampoo</Link>, for example, uses amino-acid-derived cleansing agents including sodium cocoyl isethionate, alongside cocamidopropyl betaine and decyl glucoside.
+              Amino acid surfactants and other mild surfactant systems can be designed to cleanse effectively while taking a gentler approach to the skin. Furrytail's <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Gentle Daily Shampoo</Link>, for example, uses amino-acid-derived cleansing agents including sodium cocoyl isethionate, alongside cocamidopropyl betaine and decyl glucoside.
             </p>
             <p>
               The result is intentionally less theatrical: less foam, more attention to what happens after the rinse.
@@ -186,7 +190,7 @@ export default function ArticlePage() {
               A water-based product needs a preservation strategy. The absence of a conventional preservative does not automatically make a product better; the formula still needs to remain microbiologically stable.
             </p>
             <p>
-              Furry Tail's approach is different by design: the Gentle Daily Shampoo uses <Link href="/journal/the-probiotic-question" className="underline decoration-[#8D9A83] underline-offset-4">Leuconostoc/Radish Root Ferment Filtrate</Link> as part of its preservation system rather than synthetic preservatives, according to the current product formulation.
+              Furrytail's approach is different by design: the Gentle Daily Shampoo uses <Link href="/journal/the-probiotic-question" className="underline decoration-[#8D9A83] underline-offset-4">Leuconostoc/Radish Root Ferment Filtrate</Link> as part of its preservation system rather than synthetic preservatives, according to the current product formulation.
             </p>
             <p>
               The important point is not that one preservation philosophy is universally superior. It is that preservation is part of formulation, not an ingredient to remove for marketing purposes.
@@ -210,7 +214,7 @@ export default function ArticlePage() {
               This becomes particularly important when dogs and cats share a product.
             </p>
             <p>
-              Cats are not simply small dogs. Their metabolism, grooming behaviour and sensitivity to certain compounds can make ingredient and fragrance selection a species-specific formulation question. Furry Tail's formulation process explicitly includes species eligibility and fragrance review before finalisation.
+              Cats are not simply small dogs. Their metabolism, grooming behaviour and sensitivity to certain compounds can make ingredient and fragrance selection a species-specific formulation question. Furrytail's formulation process explicitly includes species eligibility and fragrance review before finalisation.
             </p>
             <p>
               That is a more useful standard than simply asking whether a shampoo "smells good." It should smell considered and make sense for the animal using it.

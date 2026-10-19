@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getBaseUrl } from '@/lib/site-url';
-import { HOME_META_DESCRIPTION as DEFAULT_DESCRIPTION, DEFAULT_TITLE, KEYWORD_THEMES, OG_IMAGE, ORG_NAME, jsonLdString, siteJsonLd } from '@/lib/seo';
+import { HOME_META_DESCRIPTION as DEFAULT_DESCRIPTION, DEFAULT_TITLE, OG_IMAGE, ORG_NAME, jsonLdString, siteJsonLd } from '@/lib/seo';
 import { cormorant, inter } from './fonts';
 import './globals.css';
 import WhatsAppNudge from '@/components/WhatsAppNudge';
@@ -27,7 +27,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(getBaseUrl()),
   title: DEFAULT_TITLE,
   description: DEFAULT_DESCRIPTION,
-  keywords: KEYWORD_THEMES,
   applicationName: ORG_NAME,
   robots: {
     index: true,
@@ -42,12 +41,19 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE],
   },
-  twitter: { card: 'summary_large_image', title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION, images: ['/og-default.jpg'] },
+  // Card type only. With no twitter title, description or image of its own, Next
+  // fills them from each page's openGraph - set them here and every page would
+  // inherit the homepage's instead.
+  twitter: { card: 'summary_large_image' },
   // Search Console ownership: set NEXT_PUBLIC_GSC_VERIFICATION in hPanel to the
   // content="" value Google gives for the HTML-tag method (build-time var).
   verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
     ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
     : undefined,
+  // Meta Business domain verification (Business settings > Brand safety >
+  // Domains > furrytailjoy.com, meta-tag method). Not a secret. Must stay in the
+  // server-rendered <head>: Meta's checker does not run JavaScript.
+  other: { 'facebook-domain-verification': 'fi5k8plj46xsahk8pgx1i9btj3izm9' },
   icons: {
     icon: 'https://static.kite.ai/image/upload/v1785039469/app/eaccac4c-a287-4e55-89be-8007fdbfaef1/sfz9mtw46huqdvgxykuq.png',
     shortcut: 'https://static.kite.ai/image/upload/v1785039469/app/eaccac4c-a287-4e55-89be-8007fdbfaef1/sfz9mtw46huqdvgxykuq.png',

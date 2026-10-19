@@ -9,6 +9,10 @@ import type { WooProduct } from '@/services/types';
 import { useProducts } from '@/hooks/useProducts';
 import { REELS } from '@/data/reels';
 import Price from '@/components/Price';
+import { trackItem } from '@/lib/analytics';
+import { metaContentId } from '@/lib/meta-pixel';
+import { AmazonRatingBadge, KeyHighlights, TrustStrip, QuestionsBox, CompleteTheRitual } from '@/components/pdp/PdpExtras';
+import CompareChart from '@/components/pdp/CompareChart';
 
 function BagIconOutline() {
   return (
@@ -229,6 +233,21 @@ export default function ProductClient({
   const volume = product.volume;
   const soldOut = product.inStock === false;
 
+  // One view per product page (GA4 view_item, Meta ViewContent). The ref stops
+  // a repeat for the same product (React re-runs effects in development).
+  const viewTracked = useRef<string | null>(null);
+  useEffect(() => {
+    if (viewTracked.current === product.id) return;
+    viewTracked.current = product.id;
+    trackItem('view_item', {
+      item_id: product.id,
+      item_name: product.name,
+      price: parsePrice(product.price),
+      content_id: metaContentId(product),
+    }, 'INR');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
+
   function handleAdd() {
     if (added || soldOut) return;
     addItem({
@@ -363,6 +382,11 @@ export default function ProductClient({
                 ))}
               </div>
             )}
+
+            {/* Comparison fills the space under the gallery on desktop. On
+                mobile it moves below the product info so price and Add to
+                Cart stay near the top. */}
+            <CompareChart productId={product.id} className="hidden lg:block mt-10" />
           </div>
 
           {/* INFO - Prototype Structure */}
@@ -393,6 +417,7 @@ export default function ProductClient({
             <h1 className="pdp-title text-h2 text-[#3B3A38] mb-2">
               {product.name}
             </h1>
+            <AmazonRatingBadge productId={product.id} />
 
             {/* pdp__fragrance & pdp__price */}
             <div className="flex flex-col gap-1">
@@ -431,6 +456,9 @@ export default function ProductClient({
                 {product.species === 'both' && <><DogIcon /><CatIcon /> Dogs &amp; Cats</>}
               </span>
             </div>
+
+            {/* pdp__highlights - four carton facts */}
+            <KeyHighlights productId={product.id} />
 
             {/* pdp__cta-row */}
             <div className="flex items-center gap-3 mt-5 mb-6">
@@ -515,10 +543,16 @@ export default function ProductClient({
               </button>
             </div>
 
+            {/* pdp__trust - delivery estimate, returns, secure checkout; then help */}
+            <TrustStrip />
+            <QuestionsBox productName={product.name} />
+
             {/* pdp__sensory */}
-            <p className="text-p2 text-[#3B3A38]">
+            <p className="text-p2 text-[#3B3A38] mt-6">
               {displayDesc}
             </p>
+
+            <CompareChart productId={product.id} className="lg:hidden mt-6" />
 
             {/* pdp__accordions */}
             {product.description && (
@@ -534,6 +568,9 @@ export default function ProductClient({
         </div>
 
       </section>
+
+      {/* Bundles that contain this product */}
+      <CompleteTheRitual product={product} products={products} />
 
       {/* Related products */}
       {products.length > 0 && (

@@ -23,6 +23,7 @@ import {
   GOOGLE_PRODUCT_CATEGORY,
   breadcrumbJsonLd,
   jsonLdString,
+  ORG_NAME,
   orgId,
   pageOpenGraph,
   plainProductText,
@@ -68,6 +69,7 @@ export async function generateMetadata({
       url: `/products/${product.id}`,
       title,
       description,
+      type: 'product',
       images: (product.gallery?.length ? product.gallery : [product.image])
         .slice(0, 4)
         .map((img) => ({ url: img.src, alt: img.alt || product.name })),
@@ -108,7 +110,7 @@ export default async function ProductPage({
         image: [...new Set(images)].slice(0, 10),
         sku: product.sku ?? product.id,
         mpn: product.sku ?? product.id,
-        brand: { '@type': 'Brand', name: 'Furrytail' },
+        brand: { '@type': 'Brand', name: ORG_NAME },
         manufacturer: { '@id': orgId() },
         category: GOOGLE_PRODUCT_CATEGORY,
         ...(product.volume ? { size: product.volume } : {}),
@@ -166,6 +168,8 @@ export default async function ProductPage({
   return (
     <ClientProviders>
       <div className="min-h-screen bg-[#F8F5F1]">
+        {/* og:type has no slot in Next's openGraph metadata; React hoists this into <head>. */}
+        <meta property="og:type" content="product" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}

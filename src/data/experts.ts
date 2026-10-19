@@ -30,8 +30,8 @@ export type Expert = {
 
 export const EXPERTS: Expert[] = [
   {
-    name: 'Dr. Santana',
-    role: 'Senior Veterinarian & Animal Activist',
+    name: 'Dr. Santana Chaudhury',
+    role: 'Senior Veterinarian & Animal Rescuer',
     photo: '/experts/dr-santana.webp',
     quote:
       'Most of the skin complaints I see after bath time start with a harsh shampoo, not the dog. I look for gentle, sulphate-free cleansers and no unnecessary preservatives - Furrytail lists every ingredient by name, which makes it easy to recommend with confidence.',

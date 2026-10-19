@@ -1,13 +1,19 @@
 ﻿'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { isAdLandingPath } from '@/lib/markets';
+import { track } from '@/lib/analytics';
 
 export default function NewsletterPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  // No popup over an ad landing page: it competes with the page's one action.
+  const onAdLanding = isAdLandingPath(usePathname());
 
   useEffect(() => {
+    if (onAdLanding) return;
     // Check if they've seen it before
     const hasSeen = localStorage.getItem('ft_newsletter_seen');
     if (!hasSeen) {
@@ -15,7 +21,7 @@ export default function NewsletterPopup() {
       const timer = setTimeout(() => setIsOpen(true), 3500);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [onAdLanding]);
 
   const handleClose = () => {
     setIsOpen(false);
@@ -36,6 +42,7 @@ export default function NewsletterPopup() {
 
       if (res.ok) {
         setStatus('success');
+        track('generate_lead', { lead_source: 'newsletter' });
         setTimeout(() => {
           handleClose();
         }, 2500);
@@ -79,7 +86,7 @@ export default function NewsletterPopup() {
         ) : (
           <>
             <span className="block text-[0.625rem] font-normal tracking-[0.25em] uppercase text-[#8D9A83] mb-4" style={{ fontFamily: 'var(--font-inter)' }}>
-              Join Furry Tail
+              Join Furrytail
             </span>
             <h2 className="text-3xl md:text-4xl font-display font-light text-[#3B3A38] mb-4">
               Unlock 15% Off

@@ -55,6 +55,18 @@ const sections: PolicySection[] = [
         ),
       },
       {
+        label: 'Advertising - Meta Pixel',
+        body: (
+          <p>
+            Also only if you click Accept, the Meta Pixel (from Meta, which runs Facebook and Instagram) sets cookies (named{' '}
+            <code>_fbp</code> and <code>_fbc</code>) and tells Meta which pages and products you viewed, what you added to your cart
+            and when you started checkout. We use this to measure whether our Facebook and Instagram ads work and to show our ads to
+            people likely to be interested. Our store (store.furrytailjoy.com) also reports completed orders to Meta for the same
+            purpose. Meta processes this data under its own privacy policy. If you decline, the Meta Pixel does not load on this site.
+          </p>
+        ),
+      },
+      {
         label: 'Rewards - Nector',
         body: (
           <p>
@@ -83,7 +95,7 @@ const sections: PolicySection[] = [
           <>
             <p>
               Your Accept or Decline is saved in your browser. To change it, reopen the cookie banner. Declining after accepting
-              deletes the Google Analytics cookies.
+              deletes the Google Analytics and Meta Pixel cookies.
             </p>
             <CookieChoiceButton />
           </>
@@ -111,6 +123,15 @@ const sections: PolicySection[] = [
         ),
       },
       {
+        label: 'Control the ads you see',
+        body: (
+          <p>
+            On Facebook or Instagram, go to Settings, then Accounts Centre, then Ad preferences, to see why you are shown an ad and to
+            limit ads based on activity from other websites.
+          </p>
+        ),
+      },
+      {
         label: 'More about your data',
         body: (
           <p>
@@ -128,7 +149,7 @@ export default function CookiePolicyPage() {
     <PolicyPage
       pageId="cookie-settings"
       title="Cookie Policy"
-      lastUpdated="2026-10-13"
+      lastUpdated="2026-10-19"
       intro={<p>The cookies and browser storage furrytailjoy.com uses, what each one is for, and how to turn them off. Analytics cookies are only set if you accept them.</p>}
       sections={sections}
     />

@@ -7,6 +7,7 @@ import ArticleFaqs, { type Faq } from '@/components/journal/ArticleFaqs';
 import ArticleJsonLd from '@/components/journal/ArticleJsonLd';
 import RelatedArticles from '@/components/journal/RelatedArticles';
 import ArticleAuthors from '@/components/journal/ArticleAuthors';
+import KeyTakeaways from '@/components/journal/KeyTakeaways';
 import { articleMetadata, formatArticleDate, getArticle, getRelatedArticles, ARTICLE_BYLINE } from '@/lib/journal';
 import type { Metadata } from 'next';
 
@@ -30,7 +31,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "What is Leuconostoc/Radish Root Ferment Filtrate?",
-    a: "Leuconostoc/Radish Root Ferment Filtrate is a fermentation-derived cosmetic ingredient used in Furry Tail’s [Gentle Daily Shampoo](/products/gentle-daily-shampoo-santal-white-tea) as part of its preservation system. The current formulation lists it as Leuconostoc/Radish Root Ferment Filtrate (Leucidal Liquid). It should be understood in that formulation context rather than automatically equated with a therapeutic live probiotic treatment.",
+    a: "Leuconostoc/Radish Root Ferment Filtrate is a fermentation-derived cosmetic ingredient used in Furrytail’s [Gentle Daily Shampoo](/products/gentle-daily-shampoo-santal-white-tea) as part of its preservation system. The current formulation lists it as Leuconostoc/Radish Root Ferment Filtrate (Leucidal Liquid). It should be understood in that formulation context rather than automatically equated with a therapeutic live probiotic treatment.",
   },
   {
     q: "Does probiotic shampoo restore a dog’s skin microbiome?",
@@ -38,7 +39,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "Is probiotic shampoo suitable for cats?",
-    a: "It depends entirely on the individual product and formulation. A product designed for dogs should not automatically be assumed suitable for cats. Furry Tail’s current Gentle Daily Shampoo is specifically labelled for [dogs and cats](/products/gentle-daily-shampoo-santal-white-tea), but species eligibility should always be checked product by product.",
+    a: "It depends entirely on the individual product and formulation. A product designed for dogs should not automatically be assumed suitable for cats. Furrytail’s current Gentle Daily Shampoo is specifically labelled for [dogs and cats](/products/gentle-daily-shampoo-santal-white-tea), but species eligibility should always be checked product by product.",
   },
   {
     q: "Do pets need probiotic shampoo?",
@@ -88,6 +89,9 @@ export default function ArticlePage() {
               />
             </div>
           </div>
+
+          <KeyTakeaways slug={SLUG} />
+
 
           {/* Article Content */}
           <article className="max-w-[700px] mx-auto px-6 md:px-8 font-light text-[#3B3A38] leading-[1.8] text-[1.0625rem] space-y-8">
@@ -191,7 +195,7 @@ export default function ArticlePage() {
               That makes preservation a formulation requirement - not simply an ingredient category to be removed because &ldquo;preservative-free&rdquo; sounds better.
             </p>
             <p>
-              Furry Tail takes a different route here.
+              Furrytail takes a different route here.
             </p>
             <p>
               Its <Link href="/products/gentle-daily-shampoo-santal-white-tea" className="underline decoration-[#8D9A83] underline-offset-4">Gentle Daily Shampoo</Link> uses <Link href="/ingredients" className="underline decoration-[#8D9A83] underline-offset-4">Leuconostoc/Radish Root Ferment Filtrate</Link>, described in the supplied formulation material as a probiotic ferment used as part of the preservation system. The current product label lists the ingredient as Leuconostoc/Radish Root Ferment Filtrate (Leucidal Liquid).
@@ -233,9 +237,9 @@ export default function ArticlePage() {
               If those three things line up, the label starts to make sense.
             </p>
 
-            <h2 className="text-3xl font-display mt-16 mb-6">So what does the Furry Tail &ldquo;probiotic&rdquo; mean?</h2>
+            <h2 className="text-3xl font-display mt-16 mb-6">So what does the Furrytail &ldquo;probiotic&rdquo; mean?</h2>
             <p>
-              For Furry Tail, it is primarily a formulation decision.
+              For Furrytail, it is primarily a formulation decision.
             </p>
             <p>
               The Gentle Daily Shampoo preservation system uses Leuconostoc/Radish Root Ferment Filtrate rather than the synthetic preservatives excluded from the current formula. The label also identifies the shampoo as suitable for dogs and cats.
@@ -247,7 +251,7 @@ export default function ArticlePage() {
               It is that preservation systems can be designed differently.
             </p>
             <p>
-              Furry Tail&rsquo;s formulation philosophy is to choose the preservation approach deliberately rather than defaulting to conventional synthetic preservatives. The brand&rsquo;s own formulation material describes the probiotic culture as part of that preservation strategy.
+              Furrytail&rsquo;s formulation philosophy is to choose the preservation approach deliberately rather than defaulting to conventional synthetic preservatives. The brand&rsquo;s own formulation material describes the probiotic culture as part of that preservation strategy.
             </p>
             <p>
               That is a narrower - and more defensible - proposition than saying the shampoo &ldquo;restores the microbiome&rdquo;.
@@ -338,7 +342,7 @@ export default function ArticlePage() {
             </div>
 
             <p>
-              In Furry Tail&rsquo;s case, the answer is unusually specific: Leuconostoc/Radish Root Ferment Filtrate is part of the preservation system in the Gentle Daily Shampoo.
+              In Furrytail&rsquo;s case, the answer is unusually specific: Leuconostoc/Radish Root Ferment Filtrate is part of the preservation system in the Gentle Daily Shampoo.
             </p>
             <p>
               That does not need to become a grander claim.

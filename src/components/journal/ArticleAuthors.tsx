@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { ARTICLE_AUTHORS } from '@/lib/journal';
 
 // "About the authors" at the end of every journal article. The same people and
@@ -24,6 +25,13 @@ export default function ArticleAuthors() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-[0.8125rem] font-light text-[#68735F]">
+          How we write and check articles:{' '}
+          <Link href="/editorial-policy" className="underline underline-offset-4 decoration-[#8D9A83]">
+            editorial policy
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
