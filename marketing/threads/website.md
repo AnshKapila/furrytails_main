@@ -37,7 +37,8 @@ actions" when you finish something.
   (`'classic'` brings back the old page, which still reads `src/data/home.ts`)
 
 ## Status (23 Oct 2026)
-- **Nothing List homepage built** (user approved 23 Oct), uncommitted. Hero
+- **Committed** 23 Oct as `50503cb` on main (homepage, three articles, AI-search work, landing copy, analytics). Not pushed.
+- **Nothing List homepage built** (user approved 23 Oct). Hero
   "Nothing your pet doesn't need.", tabbed Nothing List (carton lists, coral
   strike, deep links `/#nothing-list-<id>` from each pillar), What's in instead,
   99.5% section (fallback copy: no 0.5% paragraph yet), "Start with the bath"
@@ -49,8 +50,8 @@ actions" when you finish something.
 - **New article** `/journal/the-nothing-list` (draft 50, vet byline, takeaways,
   FAQ schema, Gemini images with no product). Linked from the homepage Nothing
   List and from `what-we-found-in-most-pet-shampoos` + `reading-the-inci-list`
-  (both dateModified 23 Oct). Uncommitted.
-- **Two more articles** (drafts 51, 52), same checks, uncommitted:
+  (both dateModified 23 Oct).
+- **Two more articles** (drafts 51, 52), same checks:
   `/journal/sulphate-free-dog-shampoo` (owns "sulphate free dog shampoo";
   linked from the Nothing List article and `how-to-choose-a-dog-shampoo`) and
   `/journal/natural-origin-index-explained` (owns "natural origin index" /
@@ -58,7 +59,7 @@ actions" when you finish something.
   with `what-does-natural-mean-in-pet-care`, which links to it; also linked
   from the homepage 99.5% section and the Nothing List article).
 - `deploy/furrytail-source.zip` rebuilt 23 Oct 13:12 with all of the below + the homepage + the three articles.
-- **Uncommitted** on main: GEO/AI-search work (homepage FAQ + journal blocks
+- GEO/AI-search work (homepage FAQ + journal blocks
   with WebPage/FAQPage/BlogPosting JSON-LD, llms.txt/llms-full.txt, index.md
   markdown route via `proxy.ts`, ai.txt, ai/*.json, journal RSS feed, robots
   for Googlebot/Bingbot/Applebot, LinkedIn URL in `brand.ts`), and
@@ -72,5 +73,5 @@ actions" when you finish something.
 - **User:** tick "Individual use only" on every WooCommerce coupon (stacking bug).
 - Next from the draft: a Nothing List block on each product page (reuse `nothingList` data).
 - The classic page's Remedy badge still says "Dogs only" (`src/data/home.ts`); fix it there if the classic page ever comes back.
-- Commit the uncommitted work when the user asks.
+- Push `main` to GitHub when the user asks (pushing does not deploy). Not website work, still untracked: `.claude/skills`, `.claude/product-marketing.md`, `marketing/{instagram,ads,product-shots,amazon,brand}` and the other three thread briefs; their threads own them.
 - Refresh `src/data/amazon-ratings.ts` counts; add Defense (B0HHB8NDCJ) once it has reviews.
