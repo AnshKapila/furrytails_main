@@ -26,6 +26,17 @@ export default function proxy(req: NextRequest) {
     return NextResponse.redirect(`https://${host.slice(4)}${pathname}${search}`, 301);
   }
 
+  // Markdown for agents: a client asking for the homepage with
+  // ``Accept: text/markdown`` and not HTML gets the site brief from /index.md.
+  // Browsers always send text/html, so they never see it. Vary + the route's
+  // ``no-store`` keep the CDN from serving one variant in place of the other.
+  const accept = req.headers.get('accept') ?? '';
+  if (req.nextUrl.pathname === '/' && accept.includes('text/markdown') && !accept.includes('text/html')) {
+    const md = NextResponse.rewrite(new URL('/index.md', req.url));
+    md.headers.set('Vary', 'Accept');
+    return md;
+  }
+
   const res = NextResponse.next();
 
   // Next serves prerendered pages with ``Cache-Control: s-maxage=31536000``,
@@ -50,10 +61,9 @@ export default function proxy(req: NextRequest) {
   // ``Accept: */*`` still gets Next's ``s-maxage=31536000``, so the page
   // segments also set ``revalidate`` to keep that ceiling short - see
   // src/app/layout.tsx.
-  if (req.headers.get('accept')?.includes('text/html')) {
+  if (accept.includes('text/html')) {
     res.headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   }
-
   return res;
 }
 

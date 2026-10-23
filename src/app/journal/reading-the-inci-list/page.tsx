@@ -383,7 +383,7 @@ export default function ArticlePage() {
               Neither should be read in isolation.
             </p>
             <p>
-              At Furrytail, this is the thinking behind <Link href="/ingredients" className="underline decoration-[#8D9A83] underline-offset-4"><strong>The Standard</strong></Link>: ingredients should have a reason for being there, and formulation decisions should be explainable rather than hidden behind marketing language.
+              At Furrytail, this is the thinking behind <Link href="/ingredients" className="underline decoration-[#8D9A83] underline-offset-4"><strong>The Standard</strong></Link>: ingredients should have a reason for being there, and formulation decisions should be explainable rather than hidden behind marketing language. Every box also prints what we left out: <Link href="/journal/the-nothing-list" className="underline decoration-[#8D9A83] underline-offset-4">the Nothing List</Link>.
             </p>
             <p>
               That doesn&rsquo;t mean a shorter ingredient list is automatically better.

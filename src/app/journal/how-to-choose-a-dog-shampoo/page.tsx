@@ -153,7 +153,7 @@ export default function ArticlePage() {
                   <tr className="border-b border-[#E9E2D7]">
                     <td className="py-3 pr-4 align-top">Cleansers</td>
                     <td className="py-3 pr-4 align-top">Mild, sulphate-free surfactants</td>
-                    <td className="py-3 pr-4 align-top">Harsh sulphates create big foam but can strip the skin barrier</td>
+                    <td className="py-3 pr-4 align-top">Harsh sulphates create big foam but can strip the skin barrier (<Link href="/journal/sulphate-free-dog-shampoo" className={LINK}>does sulphate-free matter?</Link>)</td>
                   </tr>
                   <tr className="border-b border-[#E9E2D7]">
                     <td className="py-3 pr-4 align-top">pH</td>

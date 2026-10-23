@@ -23,10 +23,14 @@ declare global {
 }
 
 // GA4 event name -> Meta standard event. Anything not listed stays GA-only.
+//
+// begin_checkout is deliberately GA-only: the Meta for WooCommerce plugin sends
+// InitiateCheckout (browser + Conversions API, deduplicated) when the store's
+// checkout loads, so sending it here as well counted every checkout twice
+// (seen in Events Manager test events, 22 Oct 2026).
 const META_EVENT: Record<string, string> = {
   view_item: 'ViewContent',
   add_to_cart: 'AddToCart',
-  begin_checkout: 'InitiateCheckout',
   generate_lead: 'Lead',
   search: 'Search',
   contact: 'Contact',

@@ -12,7 +12,14 @@ import { getBaseUrl } from '../lib/site-url';
 // (the "AI bot rules" agent-readiness check). Same policy as `*` — these
 // sites want AI visibility. Adjust only when the user asks to restrict AI
 // access (see the `website-agent-readiness` skill).
+//
+// Googlebot, Applebot and Bingbot are here too: they feed Google AI Overviews,
+// Apple Intelligence and Copilot, and GEO audits only count a citation bot as
+// allowed when it is named, not when it falls under `*`.
 const AI_CRAWLERS = [
+  'Googlebot',
+  'Bingbot',
+  'Applebot',
   'GPTBot',
   'OAI-SearchBot',
   'ChatGPT-User',

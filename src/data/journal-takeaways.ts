@@ -276,6 +276,24 @@ export const JOURNAL_TAKEAWAYS: Record<string, string[]> = {
     'Regular combing and a gentle waterless foam made for cats help; never cut mats close to the skin with scissors.',
     'A sudden change in the coat is a reason to see your vet.',
   ],
+  'sulphate-free-dog-shampoo': [
+    'Sulphates such as SLS and SLES are strong, high-foaming cleansers; sulphate-free shampoos use milder ones.',
+    'A dog’s skin is thinner than ours with a higher pH, so a milder cleanser made for dogs is a sensible choice.',
+    '“Sulphate-free” alone doesn’t make a shampoo gentle: check the whole ingredient list, pH and fragrance.',
+    'Sulphate-free shampoo lathers less; wet to the skin, use two passes and rinse until the water runs clear.',
+  ],
+  'natural-origin-index-explained': [
+    'A Natural Origin Index, calculated under ISO 16128-2, says how much of a formula comes from natural sources.',
+    'Natural ingredients count as 1, derived natural ones for their natural share, non-natural ones as 0, weighted by amount.',
+    'Water counts as natural, so compare percentages only when you know how each was calculated.',
+    'The index is not a safety rating or certification, and 99.5% doesn’t mean nothing synthetic is inside.',
+  ],
+  'the-nothing-list': [
+    'The Nothing List is the “what’s out” panel on every Furrytail box, word for word per product.',
+    'The shampoos leave out sulphates, parabens, MIT, synthetic preservatives and synthetic fragrance.',
+    'The Anti-Tick & Flea Spray leaves out permethrin, synthetic pyrethroids, DEET, fipronil and synthetic pesticides; it helps deter, not treat.',
+    'The list doesn’t mean chemical-free: every formula is 99.5% natural origin under ISO 16128-2, with the full ingredient list on the back.',
+  ],
   'cat-hair-fall-vs-shedding': [
     'Most cat hair fall is normal shedding, and indoor cats in India often shed all year.',
     'Bald patches, red or scabby skin, over-grooming or round patches of hair loss need a vet.',

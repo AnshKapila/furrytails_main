@@ -73,7 +73,7 @@ const IN_PAGES: AdLanding[] = [
     eyebrow: 'Sulphate-free · For dogs & cats',
     headline: 'A gentle shampoo for every bath, not just bath day.',
     subhead:
-      'Cleansed with amino acids, preserved with probiotics and made for sensitive skin. A clean, skin-close scent that lasts up to 48 hours, with no synthetic fragrance.',
+      'Cleansed with amino acids, preserved with probiotics and made for sensitive skin. A clean, skin-close scent, with no synthetic fragrance.',
     highlights: ['Sulphate-free', 'pH-balanced', 'No synthetic fragrance', 'Dogs & cats'],
     benefits: [
       {
@@ -82,7 +82,7 @@ const IN_PAGES: AdLanding[] = [
       },
       {
         title: 'A scent that stays close',
-        body: 'IFRA-compliant fragrance in three scents, lasting up to 48 hours. Clean, never a heavy perfume.',
+        body: 'IFRA-compliant fragrance in three scents that stays close to the coat. Clean, never a heavy perfume.',
       },
       {
         title: 'Nothing it doesn’t need',
@@ -104,7 +104,7 @@ const IN_PAGES: AdLanding[] = [
       'Brush the coat to lift loose hair.',
       'Wet the coat right down to the skin.',
       'Lather gently. Expect less foam than you are used to.',
-      'Two passes: the first lifts dirt, the second cleans the skin.',
+      'Two shampoo washes: shampoo, rinse, then shampoo again. The first lifts dirt, the second cleans down to the skin.',
       'Rinse until the water runs clear, then dry thoroughly.',
     ],
     goodToKnow:
@@ -118,7 +118,7 @@ const IN_PAGES: AdLanding[] = [
     faqs: [
       {
         q: 'Why does it foam less than other shampoos?',
-        a: 'It uses gentle amino acid-derived cleansers instead of sulphates, which make big lather. Two passes give the best clean.',
+        a: 'It uses gentle amino acid-derived cleansers instead of sulphates, which make big lather. Two shampoo washes give the best clean.',
       },
       {
         q: 'Which scent should I choose?',

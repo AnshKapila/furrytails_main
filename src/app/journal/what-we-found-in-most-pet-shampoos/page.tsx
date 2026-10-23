@@ -284,6 +284,9 @@ export default function ArticlePage() {
               That is the difference between reading a label and actually understanding one.
             </p>
             <p>
+              It is also why every Furrytail box prints what we left out. <Link href="/journal/the-nothing-list" className="underline decoration-[#8D9A83] underline-offset-4">The Nothing List</Link> goes through each item, product by product.
+            </p>
+            <p>
               The next time you reach for a pet shampoo, turn the bottle around before you open it.
             </p>
             <p className="font-medium text-xl italic mt-8 text-center">

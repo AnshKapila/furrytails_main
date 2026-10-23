@@ -299,7 +299,7 @@ export default function ArticlePage() {
               The same discipline applies when assessing products from any brand &ndash; including our own, from the <Link href="/products/paw-cleaner" className={LINK}>Remedy Paw Cleaner</Link> to <Link href="/products/gentle-daily-shampoo-santal-white-tea" className={LINK}>Ritual &ndash; Gentle Daily Shampoo</Link>.
             </p>
             <p>
-              A high Natural Origin Index can tell you something meaningful within its defined framework. It should not be asked to tell you everything.
+              A high Natural Origin Index can tell you something meaningful within its defined framework. It should not be asked to tell you everything. For the arithmetic behind the number, see <Link href="/journal/natural-origin-index-explained" className={LINK}>how the Natural Origin Index is calculated</Link>.
             </p>
             <p>
               The next time you reach for a natural dog shampoo, look beyond the adjective. Read the ingredients. Understand the intended use. Ask what supports the claims.

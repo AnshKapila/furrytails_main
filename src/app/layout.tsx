@@ -71,6 +71,10 @@ export default function RootLayout({
       <body className={`${cormorant.variable} ${inter.variable}`}>
         {/* Brand + website entity for search engines and AI answer engines */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd()) }} />
+        {/* Journal RSS feed. A raw <link> (React hoists it into <head>) rather than
+            metadata.alternates: pages that set alternates.canonical replace the
+            whole alternates object, which would drop the feed from those pages. */}
+        <link rel="alternate" type="application/rss+xml" title={`${ORG_NAME} Journal`} href="/journal/feed.xml" />
         {/* Google Analytics loads only after the visitor accepts cookies */}
         <CookieConsent />
         {children}

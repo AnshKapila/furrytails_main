@@ -46,6 +46,24 @@ import Certifications from '@/components/Certifications';
 import Price from '@/components/Price';
 import { singleProducts } from '@/lib/catalogue';
 import { AMAZON_STORE_URL, FLIPKART_STORE_URL } from '@/lib/brand';
+import {
+  NothingListSection,
+  WhatsInInsteadSection,
+  NaturalOriginSection,
+  NothingToWorrySection,
+} from '@/components/NothingListHome';
+import {
+  nothingHero,
+  nothingBestSellers,
+  nothingPillars,
+  nothingPhilosophyCloser,
+  nothingSignOff,
+} from '@/data/nothing-list';
+
+// 'nothing-list' is the "Nothing your pet doesn't need." homepage (23 Oct 2026);
+// 'classic' is the page as it was before it, kept intact so it can come back.
+// app/page.tsx picks one.
+export type HomeVariant = 'nothing-list' | 'classic';
 
 // ─── Scroll-reveal hook ───────────────────────────────────────────────────────
 function useReveal(threshold = 0.3) {
@@ -688,7 +706,7 @@ function useIsDesktop() {
 // One set of cards for every viewport: a vertical tap-to-open stack on mobile,
 // a hover-to-expand row on desktop. Rendering the pillars once (rather than a
 // hidden desktop copy plus a hidden mobile copy) keeps the copy in the HTML once.
-function PillarAccordionRow() {
+function PillarAccordionRow({ variant }: { variant: HomeVariant }) {
   const { products } = useProducts();
   const isDesktop = useIsDesktop();
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
@@ -716,6 +734,9 @@ function PillarAccordionRow() {
         const num = String(idx + 1).padStart(2, '0');
         // Desktop: cards 0+1 expand rightward → content anchored left; cards 2+3 expand leftward → content anchored right
         const right = idx >= 2;
+        const nothing = variant === 'nothing-list' ? nothingPillars[pillar.id] : undefined;
+        const badge = nothing?.badge ?? pillar.badge;
+        const body = nothing?.body ?? pillar.body;
         const sizeVars = {
           '--pillar-h': isActive ? '576px' : '211px',
           '--pillar-flex': isActive ? '3.2' : hasActive ? '0.6' : '1',
@@ -740,9 +761,9 @@ function PillarAccordionRow() {
             <div className={`relative z-10 flex flex-col justify-end h-full px-5 py-5 md:py-6 lg:px-6 lg:py-7 text-left ${right ? 'md:items-end md:text-right' : 'md:items-start'}`}>
               <div className={`flex items-center justify-between gap-2 mb-1 md:justify-start ${right ? 'md:flex-row-reverse' : ''}`}>
                 <p className="text-[0.625rem] font-normal tracking-[0.28em] uppercase transition-all duration-[800ms]" style={{ color: isDesktop && isActive ? 'rgba(248,245,241,0.6)' : 'rgba(216,207,196,0.5)' }}>{num}</p>
-                {pillar.badge && (
+                {badge && (
                   <span className="text-[0.5625rem] font-normal tracking-[0.1em] uppercase text-[#F8F5F1]/80 bg-[#3B3A38]/70 px-2 py-0.5 rounded-[2px]" style={{ opacity: isActive ? 1 : 0, transition: 'opacity 800ms ease-out' }}>
-                    {pillar.badge}
+                    {badge}
                   </span>
                 )}
               </div>
@@ -755,7 +776,15 @@ function PillarAccordionRow() {
               <div className="overflow-hidden pr-6 md:pr-0" style={{ maxHeight: isActive ? '450px' : '0px', opacity: isActive ? 1 : 0, marginTop: isActive ? '14px' : '0px', transition: 'max-height 800ms cubic-bezier(0.4, 0, 0.2, 1), opacity 700ms ease-out, margin-top 800ms ease-out' }}>
                 <div className={`w-6 md:w-8 h-px bg-[#F8F5F1]/25 mb-3 md:mb-4 ${right ? 'md:ml-auto' : ''}`} />
                 <p className="text-[#E8E0D6] mb-2 md:mb-3" style={{ fontFamily: 'var(--font-cormorant)', fontSize: '1.5rem', fontWeight: 300, lineHeight: 1.2 }}>{pillar.tagline}</p>
-                <p className="text-[0.875rem] font-light text-[#BEB8AF] leading-relaxed mb-4">{pillar.body}</p>
+                <p className="text-[0.875rem] font-light text-[#BEB8AF] leading-relaxed mb-4">{body}</p>
+                {nothing && (
+                  <p className="text-[0.8125rem] font-light text-[#E8E0D6] mb-4">
+                    {nothing.listLine}{' '}
+                    <a href={`#nothing-list-${nothing.listId}`} className="underline underline-offset-4 decoration-[#F8F5F1]/40 hover:decoration-[#F8F5F1]" onClick={(e) => e.stopPropagation()}>
+                      See the list →
+                    </a>
+                  </p>
+                )}
 
                 <div className={`flex flex-col gap-2 mb-4 md:flex-row md:flex-wrap ${right ? 'md:justify-end' : 'md:justify-start'}`}>
                   {products.filter(p => p.category === PILLAR_CATEGORY[pillar.id]).map(p => (
@@ -1050,14 +1079,23 @@ function OurRangeGallery() {
 // imported from @/components/FeaturedIngredients
 
 // ─── Main page ────────────────────────────────────────────────────────────────
-export default function Home() {
+// `journal` and `faq` are server-rendered sections passed in by app/page.tsx,
+// so their data never ships in this client bundle.
+export default function Home({ journal, faq, variant = 'classic' }: { journal?: React.ReactNode; faq?: React.ReactNode; variant?: HomeVariant }) {
   const heroRef = useRef<HTMLElement>(null);
   const [heroVisible, setHeroVisible] = useState(false);
+  const isNothing = variant === 'nothing-list';
   // "Where most people begin" shows a subset of the range as an introduction.
   const { products } = useProducts();
   // The homepage introduces the seven single products; bundles live on /shop.
   // (WooCommerce lists newest first, so an unfiltered slice would be bundles.)
-  const bestSellersGrid = singleProducts(products).slice(0, 8);
+  const singles = singleProducts(products);
+  // "Start with the bath." puts the shampoos first.
+  const bestSellersGrid = (isNothing
+    ? [...singles.filter((p) => p.category === 'Daily Ritual'), ...singles.filter((p) => p.category !== 'Daily Ritual')]
+    : singles
+  ).slice(0, 8);
+  const sellers = isNothing ? nothingBestSellers : bestSellers;
 
   useEffect(() => {
     const t = setTimeout(() => setHeroVisible(true), 100);
@@ -1139,35 +1177,58 @@ export default function Home() {
             {/* One H1 carrying the search phrase (eyebrow) and the brand line, so
                 the page's main heading says what we sell without changing the look. */}
             <h1 className="mb-[8px]">
-              <span className="block text-[0.8125rem] font-normal tracking-[0.25em] uppercase text-[#D8CFC4]/70 mb-[8px]" style={{ fontFamily: 'var(--font-inter)' }}>{hero.eyebrow}</span>
+              <span className="block text-[0.8125rem] font-normal tracking-[0.25em] uppercase text-[#D8CFC4]/70 mb-[8px]" style={{ fontFamily: 'var(--font-inter)' }}>{isNothing ? nothingHero.eyebrow : hero.eyebrow}</span>
               <span className="block text-[#F8F5F1] text-[clamp(2.25rem,4.2vw,3.75rem)] font-light leading-[1.1] tracking-[-0.015em]" style={{ fontFamily: 'var(--font-cormorant), Georgia, serif' }}>
-                {hero.headline}
+                {isNothing ? nothingHero.headline : hero.headline}
               </span>
             </h1>
             <p className="intro text-[0.75rem] md:text-[0.8125rem] font-light text-[#D8CFC4] tracking-[0.02em] leading-relaxed mb-[16px] max-w-[520px]" style={{ fontFamily: 'var(--font-inter)', marginTop: '8px' }}>
-              {hero.subline}
+              {isNothing ? nothingHero.subline : hero.subline}
             </p>
             <div className="hero-actions hero-actions-left mt-[16px]">
-              <Link href={hero.primaryHref || '/shop'} className="hero-btn-primary hero-btn-white" data-kite-cta-id="hero-shop-now" data-kite-role="primary" data-kite-event="shop_clicked">
-                {hero.primaryCta}<BtnArrow />
+              <Link href={(isNothing ? nothingHero.primaryHref : hero.primaryHref) || '/shop'} className="hero-btn-primary hero-btn-white" data-kite-cta-id="hero-shop-now" data-kite-role="primary" data-kite-event="shop_clicked">
+                {isNothing ? nothingHero.primaryCta : hero.primaryCta}<BtnArrow />
               </Link>
+              {isNothing && (
+                <a href={nothingHero.secondaryHref} className="hero-btn-secondary !text-[#F8F5F1] hover:!text-[#D8CFC4]" data-kite-cta-id="hero-nothing-list" data-kite-role="secondary">
+                  {nothingHero.secondaryCta} <span aria-hidden="true">↓</span>
+                </a>
+              )}
             </div>
-            <p className="mt-5 pr-24 md:pr-0 italic text-[1.0625rem] md:text-[1.1875rem] font-light text-[#D8CFC4]/85" style={{ fontFamily: 'var(--font-cormorant), Georgia, serif' }}>
-              {hero.labelLine}
-            </p>
+            {isNothing ? (
+              <p className="mt-5 pr-24 md:pr-0 text-[0.75rem] md:text-[0.8125rem] font-light tracking-[0.02em] text-[#D8CFC4]/85" style={{ fontFamily: 'var(--font-inter)' }}>
+                {nothingHero.footnote}
+              </p>
+            ) : (
+              <p className="mt-5 pr-24 md:pr-0 italic text-[1.0625rem] md:text-[1.1875rem] font-light text-[#D8CFC4]/85" style={{ fontFamily: 'var(--font-cormorant), Georgia, serif' }}>
+                {hero.labelLine}
+              </p>
+            )}
           </div>
         </section>
 
         {/* Running trust banner under the hero */}
         <TrustTicker />
 
+        {/* ── Nothing List variant: the list, what's in instead, the 99.5% ─── */}
+        {isNothing && (
+          <>
+            <NothingListSection />
+            <WhatsInInsteadSection />
+            <NaturalOriginSection />
+          </>
+        )}
+
         {/* ── 2. FEATURED PRODUCTS ─────────────────────────────────────────── */}
         <RevealSection id="best-sellers" className="group py-16 md:py-20 bg-[#EDE7DF]" data-kite-surface="home.best-sellers" data-kite-surface-type="features">
           <div className="max-w-[1200px] mx-auto px-6 md:px-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
               <div>
-                <p className="text-[0.625rem] font-normal tracking-[0.25em] uppercase text-[#8D9A83] mb-2">{bestSellers.eyebrow}</p>
-                <h2 className="text-[#3B3A38]" style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(2rem, 3.2vw, 2.625rem)', fontWeight: 300, lineHeight: 1.15 }}>{bestSellers.heading}</h2>
+                <p className="text-[0.625rem] font-normal tracking-[0.25em] uppercase text-[#8D9A83] mb-2">{sellers.eyebrow}</p>
+                <h2 className="text-[#3B3A38]" style={{ fontFamily: 'var(--font-cormorant)', fontSize: 'clamp(2rem, 3.2vw, 2.625rem)', fontWeight: 300, lineHeight: 1.15 }}>{sellers.heading}</h2>
+                {isNothing && (
+                  <p className="mt-2 text-[0.875rem] font-light text-[#68735F] leading-relaxed">{nothingBestSellers.subheading}</p>
+                )}
               </div>
               <SecondaryOutlineBtn
                 href="/shop"
@@ -1217,7 +1278,7 @@ export default function Home() {
                 Shop Collection
               </SecondaryOutlineBtn>
             </div>
-            <PillarAccordionRow />
+            <PillarAccordionRow variant={variant} />
             <div className="sm:hidden mt-8 flex justify-center">
               <SecondaryOutlineBtn
                 href="/shop"
@@ -1231,8 +1292,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── 4. TRUST MARKERS ─────────────────────────────────────────────── */}
-        <TrustMarkersSection />
+        {/* ── 4. TRUST MARKERS (the Nothing List variant shows these higher up) ─ */}
+        {!isNothing && <TrustMarkersSection />}
 
         {/* ── 5. BRAND PHILOSOPHY ────────────────────────────────────────────── */}
         <section id="brand-philosophy" className="relative bg-[#F8F5F1] overflow-hidden" data-kite-surface="home.brand-philosophy" data-kite-surface-type="features">
@@ -1268,6 +1329,11 @@ export default function Home() {
                         {line}
                       </p>
                     ))}
+                    {isNothing && (
+                      <p className="text-[1.25rem] md:text-[1.375rem] italic text-[#3B3A38] leading-[1.35] max-w-[520px]" style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontWeight: 400 }}>
+                        {nothingPhilosophyCloser}
+                      </p>
+                    )}
                     {brandPhilosophy.cta && (
                       <div className="mt-2 md:mt-3">
                         <Link href={brandPhilosophy.href || '/about'} className="inline-block text-[0.6875rem] font-normal tracking-[0.2em] uppercase text-[#3B3A38] border-b border-[#3B3A38]/30 hover:border-[#3B3A38] hover:text-[#68735F] transition-all duration-300 pb-1" data-kite-cta-id="brand-story-cta" data-kite-role="secondary" data-kite-event="about_clicked">
@@ -1304,6 +1370,12 @@ export default function Home() {
         {/* ── 7.2 INSTAGRAM COMMUNITY ──────────────────────────────────────── */}
         <InstagramSection />
 
+        {/* ── 7.3 JOURNAL + FAQ (server-rendered, see app/page.tsx) ─────────── */}
+        {journal}
+        {faq}
+
+        {isNothing && <NothingToWorrySection />}
+
         {/* ── 8. FOUNDER NOTE ──────────────────────────────────────────────── */}
         <RevealSection id="founder-note" className="py-16 md:py-20 bg-[#3B3A38]" data-kite-surface="home.founder-note" data-kite-surface-type="testimonial">
           <div className="max-w-[760px] mx-auto px-6 md:px-8 text-center">
@@ -1316,6 +1388,11 @@ export default function Home() {
             </blockquote>
             <div className="w-8 h-px bg-[#68735F] mx-auto mb-6" />
             <p className="text-[0.875rem] font-light text-[#D8CFC4] leading-[1.6] mb-5">{founderNote.body}</p>
+            {isNothing && (
+              <p className="mt-8 text-[#F8F5F1]" style={{ fontFamily: 'var(--font-cormorant), Georgia, serif', fontSize: 'clamp(1.375rem, 2.2vw, 1.75rem)', fontWeight: 500, lineHeight: 1.2 }}>
+                {nothingSignOff}
+              </p>
+            )}
           </div>
         </RevealSection>
 

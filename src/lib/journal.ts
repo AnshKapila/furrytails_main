@@ -63,6 +63,125 @@ export interface JournalArticle {
 
 export const JOURNAL_ARTICLES: JournalArticle[] = [
   {
+    slug: "sulphate-free-dog-shampoo",
+    title: "Sulphate-Free Dog Shampoo: Does It Matter?",
+    seoTitle: "Sulphate-Free Dog Shampoo: Does It Matter? | Furrytail",
+    description: "What sulphates do in dog shampoo, why a milder cleanser suits a dog’s skin, how to spot SLS and SLES on a label, and why sulphate-free isn’t the whole story.",
+    excerpt: "“Sulphate-free” is on more and more pet shampoo labels. What sulphates actually do, why a milder cleanser can suit a dog’s skin, how to spot them on the back of the bottle, and why the word alone doesn’t make a shampoo gentle.",
+    ogDescription: "What sulphates do in a dog shampoo, and why “sulphate-free” is only half the story.",
+    category: "Ingredients",
+    readTime: "6 min read",
+    datePublished: "2026-10-23",
+    dateModified: "2026-10-23",
+    image: {
+      src: "/images/journal/sulphate-free-dog-shampoo/main.webp",
+      width: 1184,
+      height: 864,
+      alt: "A happy dog standing in a bathtub in a bright bathroom, ready for a gentle bath"
+    },
+    keywords: [
+      "sulphate free dog shampoo",
+      "sulfate free dog shampoo",
+      "best sulfate free dog shampoo",
+      "can i use sulfate free shampoo on my dog",
+      "are sulphates bad for dogs",
+      "SLS in dog shampoo",
+      "sodium lauryl sulfate dogs",
+      "sulphate and paraben free dog shampoo",
+      "sulphate free cat shampoo"
+    ],
+    related: [
+      "the-nothing-list",
+      "what-we-found-in-most-pet-shampoos",
+      "how-to-choose-a-dog-shampoo"
+    ],
+    products: [
+      "gentle-daily-shampoo-santal-white-tea",
+      "gentle-daily-shampoo-fig-neroli",
+      "gentle-daily-shampoo-violet-leaf-muslin"
+    ]
+  },
+  {
+    slug: "natural-origin-index-explained",
+    title: "99.5% Natural Origin: How the Number Is Calculated.",
+    seoTitle: "Natural Origin Index (ISO 16128) Explained | Furrytail",
+    description: "What “99.5% natural origin” means: how ISO 16128 sorts ingredients, how the Natural Origin Index is calculated, why water matters, and what the number can’t tell you.",
+    excerpt: "“99.5% natural origin” is printed on every Furrytail box. Here’s how a Natural Origin Index is worked out under ISO 16128, why water changes the number, and what a high score does and doesn’t tell you.",
+    ogDescription: "How a Natural Origin Index is calculated, and what “99.5%” can and can’t tell you.",
+    category: "Ingredients",
+    readTime: "6 min read",
+    datePublished: "2026-10-23",
+    dateModified: "2026-10-23",
+    image: {
+      src: "/images/journal/natural-origin-index-explained/main.webp",
+      width: 1184,
+      height: 864,
+      alt: "Botanical ingredients and small glass beakers arranged on a sunlit stone counter"
+    },
+    keywords: [
+      "natural origin index",
+      "iso 16128",
+      "iso 16128-2 natural origin index",
+      "what does 99.5% natural origin mean",
+      "natural origin index calculation",
+      "natural origin meaning",
+      "derived natural ingredient",
+      "natural vs natural origin",
+      "natural origin pet shampoo"
+    ],
+    related: [
+      "what-does-natural-mean-in-pet-care",
+      "the-nothing-list",
+      "reading-the-inci-list"
+    ],
+    products: [
+      "gentle-daily-shampoo-santal-white-tea",
+      "dry-foam-shampoo",
+      "paw-cleaner"
+    ]
+  },
+  {
+    slug: "the-nothing-list",
+    title: "The Nothing List: What We Leave Out, and Why.",
+    seoTitle: "The Nothing List: What We Leave Out and Why | Furrytail",
+    description: "Sulphates, parabens, MIT, synthetic fragrance, permethrin, DEET: what each one is, why it isn’t in Furrytail grooming products, and what we use instead.",
+    excerpt: "Every Furrytail box carries a list of what we left out. Here is each ingredient on it, what it does in a typical formula, why it isn’t in ours, and what we use instead.",
+    ogDescription: "Every Furrytail box prints what we left out. Here’s every item on the list, and why.",
+    category: "Ingredients",
+    readTime: "7 min read",
+    datePublished: "2026-10-23",
+    dateModified: "2026-10-23",
+    image: {
+      src: "/images/journal/the-nothing-list/main.webp",
+      width: 1184,
+      height: 864,
+      alt: "A dog and a cat resting together on a linen throw by a sunny window"
+    },
+    keywords: [
+      "the nothing list",
+      "paraben free dog shampoo",
+      "sulphate free dog shampoo",
+      "what is MIT in shampoo",
+      "methylisothiazolinone in pet shampoo",
+      "synthetic fragrance free dog shampoo",
+      "permethrin free tick spray for dogs",
+      "DEET free tick spray for dogs",
+      "fipronil free tick spray"
+    ],
+    related: [
+      "what-we-found-in-most-pet-shampoos",
+      "reading-the-inci-list",
+      "the-probiotic-question"
+    ],
+    products: [
+      "gentle-daily-shampoo-santal-white-tea",
+      "dry-foam-shampoo",
+      "paw-cleaner",
+      "refreshing-mist",
+      "anti-tick-flea-spray"
+    ]
+  },
+  {
     slug: "best-dry-shampoo-for-cats-in-india",
     title: "Best Dry Shampoo for Cats in India (2026): 10 Waterless Picks Reviewed.",
     seoTitle: "Best Dry Shampoo for Cats in India (2026) | Furrytail",
@@ -1479,7 +1598,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Ingredients',
     readTime: '6 min read',
     datePublished: '2026-10-12',
-    dateModified: '2026-10-15',
+    dateModified: '2026-10-23',
     image: {
       src: '/images/journal/choose-shampoo/main.webp',
       width: 1184,
@@ -1487,7 +1606,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       alt: 'A woman reading the back label of a pet shampoo bottle while her golden retriever rests its head on her knee',
     },
     keywords: ['best dog shampoo in india', 'how to choose dog shampoo', 'best dog shampoo ingredients', 'dog shampoo for sensitive skin', 'dog shampoo for puppies', 'best shampoo for dogs', 'dog shampoo and conditioner'],
-    related: ['best-dog-shampoo-in-india', 'what-we-found-in-most-pet-shampoos', 'reading-the-inci-list'],
+    related: ['best-dog-shampoo-in-india', 'what-we-found-in-most-pet-shampoos', 'sulphate-free-dog-shampoo'],
     products: ['gentle-daily-shampoo-santal-white-tea', 'gentle-daily-shampoo-fig-neroli', 'gentle-daily-shampoo-violet-leaf-muslin', 'dry-foam-shampoo'],
   },
   {
@@ -1797,7 +1916,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Ingredients',
     readTime: '7 min read',
     datePublished: '2026-10-12',
-    dateModified: '2026-10-15',
+    dateModified: '2026-10-23',
     image: {
       src: '/images/journal/what-natural-means/main.webp',
       width: 1432,
@@ -1816,7 +1935,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       'are synthetic ingredients bad for dogs',
       'how to read dog shampoo labels',
     ],
-    related: ["neem-and-coconut-oil-for-dogs", "reading-the-inci-list", "the-probiotic-question"],
+    related: ["neem-and-coconut-oil-for-dogs", "reading-the-inci-list", "natural-origin-index-explained"],
     products: ['gentle-daily-shampoo-santal-white-tea'],
   },
   {
@@ -1964,7 +2083,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Guide',
     readTime: '6 min read',
     datePublished: '2026-09-29',
-    dateModified: '2026-10-15',
+    dateModified: '2026-10-23',
     image: {
       src: '/images/journal/reading-inci-list/main.webp',
       width: 1024,
@@ -1979,7 +2098,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       'are essential oils safe for cats',
       'natural pet shampoo ingredients',
     ],
-    related: ['what-does-natural-mean-in-pet-care', 'what-we-found-in-most-pet-shampoos', 'santal-a-primer'],
+    related: ['what-does-natural-mean-in-pet-care', 'what-we-found-in-most-pet-shampoos', 'the-nothing-list'],
     products: ['gentle-daily-shampoo-santal-white-tea', 'anti-tick-flea-spray'],
   },
   {
@@ -2063,7 +2182,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     category: 'Formulation',
     readTime: '5 min read',
     datePublished: '2026-08-26',
-    dateModified: '2026-10-15',
+    dateModified: '2026-10-23',
     image: {
       src: '/images/journal/what-we-found/main.webp',
       width: 1184,
@@ -2078,7 +2197,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       'essential oils in pet shampoo',
       'mild surfactant dog shampoo',
     ],
-    related: ['reading-the-inci-list', 'santal-a-primer', 'the-probiotic-question'],
+    related: ['reading-the-inci-list', 'the-nothing-list', 'the-probiotic-question'],
     products: [
       'gentle-daily-shampoo-santal-white-tea',
       'gentle-daily-shampoo-fig-neroli',

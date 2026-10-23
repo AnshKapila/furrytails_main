@@ -195,8 +195,9 @@ permanently / ears", "ticks in house".
 
 1. Best shampoo for Pomeranian / Beagle / Husky in India (breed series; Husky
    pairs with "husky in indian climate").
-2. "Sulphate-free dog shampoo: does it matter?" (queries: can i use sulfate
-   free shampoo on my dog, best sulfate free dog shampoo).
+2. ~~"Sulphate-free dog shampoo: does it matter?"~~ Written 2026-10-23 as
+   `sulphate-free-dog-shampoo`, with `the-nothing-list` and
+   `natural-origin-index-explained` (owns "natural origin index", ISO 16128).
 3. "Dog smell remover: what actually works" only if
    `how-to-get-rid-of-dog-smell-in-house` doesn't rank; queries: dog smell
    remover spray / home remedy / car.

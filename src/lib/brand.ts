@@ -3,6 +3,7 @@
 export const INSTAGRAM_URL = 'https://www.instagram.com/furrytailjoy/';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61591081141942';
 export const YOUTUBE_URL = 'https://www.youtube.com/@furrytail-w3d';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/furrytailjoy';
 export const AMAZON_STORE_URL =
   'https://www.amazon.in/stores/Furrytailhappilyeverafter/page/97B098CD-267D-4C57-A394-8BBFDC3D4593';
 export const FLIPKART_STORE_URL =
@@ -17,6 +18,7 @@ export const BRAND_PROFILES = [
   INSTAGRAM_URL,
   FACEBOOK_URL,
   YOUTUBE_URL,
+  LINKEDIN_URL,
   AMAZON_STORE_URL,
   FLIPKART_STORE_URL,
   GOOGLE_BUSINESS_URL,
