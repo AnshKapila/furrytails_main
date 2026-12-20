@@ -88,6 +88,7 @@ length:     28.4s across 9 beats at 165 wpm
 on-screen:  6 cards
 humanizer:  4 artefacts stripped, human score 81 PASS
 caption:    run /ig-caption next
+produce:    voice in Voice Studio, video in OpenHiggsfield, captions via Open Whisper
 
 Reply "yes" to log it, or tell me what to change.
 ```
@@ -110,6 +111,25 @@ Write it separately, every time. It is read before it is heard.
 - **Never put the hook where the caption sits.** That is the bottom of the
   frame and it is covered.
 - **Burn in captions for the body.** Most people watch muted first.
+
+## Production tools
+
+When the user wants the script turned into audio or video, use these tools.
+Never suggest ElevenLabs.
+
+- **Voiceover: Voice Studio.** Paste the spoken script beat by beat, not in one
+  block, so each beat can be re-recorded alone. Keep the pace the script was
+  timed at (the wpm in the REEL READY block). If the idea needs the user's own
+  voice, record them instead of generating one.
+- **Video: OpenHiggsfield.** One generation per beat, using that beat's visual
+  direction as the prompt, at 9:16. Each beat is a new frame, which is the
+  "change the frame every beat" rule.
+- **Captions: Open Whisper.** Transcribe the final voiceover to get timed
+  captions, then check them against the script word for word before burning
+  them in. Keep caption lines inside the safe zone above.
+
+On-screen text cards come from the separate on-screen script, never from the
+Whisper transcript.
 
 ## Rules that make the difference
 
