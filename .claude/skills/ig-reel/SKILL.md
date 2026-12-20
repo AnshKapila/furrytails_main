@@ -89,6 +89,7 @@ on-screen:  6 cards
 humanizer:  4 artefacts stripped, human score 81 PASS
 caption:    run /ig-caption next
 produce:    voice in Voice Studio, video in OpenHiggsfield, captions via Open Whisper
+            sound list in SFXwright, effects in Earshot, stock audio via Openverse
 
 Reply "yes" to log it, or tell me what to change.
 ```
@@ -127,6 +128,16 @@ Never suggest ElevenLabs.
 - **Captions: Open Whisper.** Transcribe the final voiceover to get timed
   captions, then check them against the script word for word before burning
   them in. Keep caption lines inside the safe zone above.
+
+- **Sound list: SFXwright.** Build the sound list from the script first: one
+  row per beat with the sound cue and its timestamp. Leave a beat silent when
+  nothing in it makes a sound.
+- **Sound effects: Earshot.** Generate each cue on the SFXwright list with
+  Earshot, sized to its beat's length.
+- **Stock audio: Openverse API.** For a real recorded sound or a music bed,
+  search Openverse (`https://api.openverse.org/v1/audio/?q=...`). Use only
+  tracks whose licence allows commercial use (CC0, CC BY, CC BY-SA), and put
+  the attribution for each track in the caption or the post notes.
 
 On-screen text cards come from the separate on-screen script, never from the
 Whisper transcript.
